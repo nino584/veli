@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veli Store - Online Shop 🇬🇪 🇪🇺</title>
+<link rel="icon" href="https://veli.store/icons/favicon-48.png">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+@font-face{font-family:'Frutiger';src:local('Frutiger'),local('Arial');font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Frutiger',Arial,Helvetica,sans-serif;background:#fff;color:#000;-webkit-font-smoothing:antialiased;line-height:1.4}
+a{text-decoration:none;color:inherit;cursor:pointer}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+img{display:block;max-width:100%}
+
+/* ─── TOP BLACK BAR ─── */
+.topbar{background:#000;height:36px;padding:4px 0;font-size:12px;color:#fff;display:flex;align-items:center}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;flex:1}
+.topbar-right{display:flex;gap:16px;align-items:center}
+.topbar-right a,.topbar-right button{color:#fff;font-size:12px;line-height:16px;opacity:.7;transition:.2s}
+.topbar-right a:hover,.topbar-right button:hover{opacity:1}
+.lang-sw{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;font-weight:400;color:#fff}
+.lang-sw button{margin:0 4px;font-size:12px;color:#fff;opacity:.5}
+.lang-sw button.active{opacity:1;font-weight:600}
+
+/* ─── HEADER ─── */
+.header{background:#B4D984;position:sticky;top:0;z-index:120;box-shadow:0 4px 17px 0 #c7cedd40}
+.header-inner{max-width:1320px;margin:0 auto;padding:8px 20px;display:flex;align-items:center}
+.logo{flex-shrink:0;display:flex;align-items:center;margin-right:12px}
+.logo svg{height:29px;width:auto}
+.search-wrap{flex:1;position:relative;background:#fff;border-radius:8px;display:flex;align-items:center}
+.search-wrap input{width:100%;height:38px;border:none;border-radius:8px;padding:0 70px 0 36px;font-size:14px;background:transparent;outline:none;font-family:inherit;line-height:38px}
+.search-wrap input::placeholder{color:#585c66;text-transform:capitalize}
+.search-icon{position:absolute;top:50%;left:16px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.search-icon svg{height:14px;width:auto}
+.hdr-actions{display:flex;align-items:center;margin-left:16px}
+.hdr-btn{display:flex;align-items:center;justify-content:center;height:40px;border-radius:10px;padding:0 12px;font-size:13px;font-weight:400;color:#000;border:1px solid transparent;transition:.6s;position:relative;text-transform:capitalize}
+.hdr-btn:hover{border:1px solid #fff;background-color:#B4D984}
+.hdr-btn svg{margin-right:12px;height:auto;display:block}
+.hdr-btn .icon{position:relative;height:max-content}
+.hdr-btn .icon svg{width:13px;height:auto;display:block}
+.cart-count{position:absolute;top:-5px;right:3px;min-width:12px;height:12px;background:#ff7777;color:#fff;font-size:8px;font-weight:500;border-radius:50%;display:none;align-items:center;justify-content:center;padding:0 2px;line-height:1}
+.hdr-btn.cart-btn{margin-right:4px}
+
+/* ─── SUPER APP TABS (NEW — sits below header) ─── */
+.app-tabs{background:#fff;border-bottom:1px solid #e8e8e8;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.app-tabs::-webkit-scrollbar{display:none}
+.app-tabs-inner{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;gap:0;justify-content:center}
+.app-tab{padding:12px 18px;font-size:13px;font-weight:600;color:#777;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s}
+.app-tab:hover{color:#000;background:#fafafa}
+.app-tab.on{color:#000;border-bottom-color:#B4D984}
+.app-tab .badge-new{background:#E74693;color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:.3px}
+
+/* ─── HERO + CATEGORIES LAYOUT ─── */
+.hero-section{max-width:1320px;margin:0 auto;padding:20px 20px 0;display:flex;gap:16px;align-items:stretch}
+.cat-sidebar{display:flex;flex-direction:column;gap:8px;flex-shrink:0;overflow-y:auto;scrollbar-width:none}
+.cat-sidebar::-webkit-scrollbar{display:none}
+.cat-thumb{width:148px;height:172px;border-radius:12px;overflow:hidden;cursor:pointer;transition:.15s;position:relative;flex-shrink:0;background:#f5f5f7;border:1px solid #eee}
+.cat-thumb:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.cat-thumb img{width:100%;height:130px;object-fit:cover}
+.cat-thumb span{display:block;font-size:12px;color:#333;font-weight:600;padding:8px 10px;text-align:center;line-height:1.3}
+.hero-main{flex:1;min-width:0}
+
+/* ─── CONTAINER ─── */
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+
+/* ─── HERO ─── */
+.hero{margin:20px 0}
+.hero-slide{border-radius:16px;overflow:hidden;position:relative;min-height:280px;display:flex;align-items:center;padding:40px 48px;cursor:pointer}
+.hero-btn{display:inline-block;background:#000;color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;transition:.15s}
+.hero-btn:hover{background:#333;transform:translateY(-1px)}
+
+/* ─── HERO SLIDER ─── */
+.hero-slider{border-radius:16px;overflow:hidden;position:relative}
+.hero-slide-img img{width:100%;display:block;border-radius:16px}
+.hero-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ddd;cursor:pointer;transition:.2s}
+.dot.on{background:#000;width:20px;border-radius:4px}
+
+/* ─── SECTION ─── */
+.sec{padding:28px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sec-title{font-size:20px;font-weight:700}
+.sec-link{font-size:13px;color:#6D942E;font-weight:600}
+.sec-link:hover{text-decoration:underline}
+
+/* ─── PRODUCT GRID ─── */
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pcard{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;position:relative;transition:.2s;cursor:pointer;display:flex;flex-direction:column}
+.pcard:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);transform:translateY(-2px)}
+.pcard:hover .pcard-actions{opacity:1;visibility:visible;right:8px}
+.pcard-img{height:168px;background:#f7f7f7;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;font-size:56px;margin-bottom:12px}
+.pcard-sale{position:absolute;bottom:8px;left:0;background:#ea5651;color:#fff;font-size:12px;font-weight:800;padding:0 6px;border-radius:15px 15px 0 15px;line-height:24px;z-index:5}
+.pcard-actions{position:absolute;z-index:10;top:8px;right:-10px;opacity:0;visibility:hidden;transition:.5s;display:flex;flex-direction:column}
+.pcard-wish{width:32px;height:32px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;transition:.3s;border:1px solid #f5f5f5;cursor:pointer;margin-bottom:8px}
+.pcard-wish:hover{transform:scale(1.1)}
+.pcard-body{padding:0 12px 12px}
+.pcard-prices{display:flex;align-items:center;margin-bottom:8px}
+.pcard-price{font-size:16px;font-weight:700}
+.pcard-old{font-size:14px;color:#454952;text-decoration:line-through;margin-left:12px;font-weight:400}
+.pcard-inst{display:flex;align-items:center;margin-bottom:8px;line-height:1;font-size:12px;color:#b06b56}
+.pcard-inst svg{display:block;color:#d3c0bb;margin-right:8px;flex-shrink:0}
+.pcard-inst span{font-weight:700}
+.pcard-brand{font-size:11px;color:#999;margin-bottom:2px}
+.pcard-name{font-size:14px;font-weight:400;line-height:1.44;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-transform:initial}
+.pcard-add{position:absolute;bottom:12px;right:12px;width:32px;height:32px;background:#B4D984;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#1a3a00;transition:.12s;border:none;cursor:pointer}
+.pcard-add:hover{transform:scale(1.1);background:#a5cc6e}
+
+/* ─── BANNER ROW ─── */
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.bnr{border-radius:14px;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.bnr:hover{transform:scale(1.015)}
+.bnr img{display:block;width:100%;height:auto}
+
+/* ─── SUPERAPP PANELS ─── */
+.panel{display:none}
+.panel.on{display:block}
+
+/* ─── GZAVNILI ─── */
+.gz-hero{background:linear-gradient(135deg,#FF8469,#e85d3a);border-radius:16px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:24px}
+.gz-hero h2{font-size:26px;font-weight:800;margin-bottom:8px}
+.gz-hero p{font-size:13px;opacity:.9;max-width:400px;line-height:1.6}
+.gz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gz-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:22px;text-align:center}
+.gz-card .ico{font-size:28px;margin-bottom:10px}
+.gz-card h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.gz-card p{font-size:11px;color:#888;line-height:1.5}
+.track-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:18px}
+.track-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.track-id{font-size:12px;font-weight:600}
+.track-st{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;color:#fff}
+.track-bar{background:#eee;border-radius:3px;height:5px;margin:10px 0 6px}
+.track-bar div{height:100%;border-radius:3px}
+.track-info{font-size:11px;color:#888}
+
+/* ─── GROCERY ─── */
+.groc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.groc{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:.15s}
+.groc:hover{border-color:#B4D984;transform:translateY(-2px)}
+.groc .g-ico{font-size:32px;margin-bottom:6px}
+.groc .g-nm{font-size:11px;font-weight:600;margin-bottom:3px}
+.groc .g-pr{font-size:13px;font-weight:700;color:#6D942E}
+.groc .g-u{font-size:9px;color:#999}
+
+/* ─── TICKETS ─── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{border-radius:14px;overflow:hidden;border:1px solid #eee;cursor:pointer;transition:.15s}
+.tcard:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.tcard-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.tcard-body{padding:14px}
+.tcard-body h3{font-size:14px;font-weight:700;margin-bottom:3px}
+.tcard-date{font-size:11px;color:#888;margin-bottom:6px}
+.tcard-row{display:flex;justify-content:space-between;align-items:center}
+.tcard-pr{font-size:16px;font-weight:700}
+.tcard-loc{font-size:10px;color:#999}
+
+/* ─── DIGITAL ─── */
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dcard{background:#fff;border:1px solid #eee;border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:.15s}
+.dcard:hover{border-color:#B4D984;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.dcard .d-ico{font-size:32px;margin-bottom:10px}
+.dcard h3{font-size:13px;font-weight:700;margin-bottom:3px}
+.dcard p{font-size:11px;color:#888}
+
+/* ─── TOURISM ─── */
+.trvl-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.trvl-cat{background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:.15s}
+.trvl-cat:hover{border-color:#B4D984}
+.trvl-cat .t-ico{font-size:28px;margin-bottom:8px}
+.trvl-cat h3{font-size:13px;font-weight:700;margin-bottom:3px}
+.trvl-cat p{font-size:11px;color:#888}
+.trvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trvl{border-radius:14px;overflow:hidden;border:1px solid #eee;cursor:pointer;transition:.15s}
+.trvl:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.trvl-top{height:160px;position:relative;display:flex;align-items:center;justify-content:center;font-size:44px}
+.trvl-ov{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}
+.trvl-ov h3{font-size:15px;font-weight:700}
+.trvl-ov span{font-size:11px;opacity:.85}
+.trvl-bot{padding:12px 14px}
+.trvl-bot .t-pr{font-size:16px;font-weight:700}
+.trvl-bot .t-det{font-size:11px;color:#888;margin-top:3px}
+
+/* ─── TRANSPORT ─── */
+.tr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tr-card{border-radius:16px;padding:28px;display:flex;align-items:center;gap:20px;border:1px solid #eee;cursor:pointer;transition:.15s}
+.tr-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.tr-ico{font-size:40px;width:70px;height:70px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tr-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.tr-card p{font-size:12px;color:#888;line-height:1.5}
+.tr-price{margin-top:8px;font-size:13px;font-weight:700;color:#6D942E}
+
+/* ─── PRIME BANNER ─── */
+.prime-bar{background:#000;border-radius:14px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;color:#fff;margin:20px 0}
+.prime-bar-left{display:flex;align-items:center;gap:14px}
+.prime-logo{background:#B4D984;color:#000;padding:5px 12px;border-radius:6px;font-weight:900;font-size:14px;letter-spacing:.5px}
+.prime-bar h3{font-size:14px;font-weight:600}
+.prime-bar p{font-size:11px;color:rgba(255,255,255,.6)}
+.prime-bar .pr{font-size:24px;font-weight:800;color:#B4D984}
+.prime-bar .pr small{font-size:12px;color:rgba(255,255,255,.5);font-weight:400}
+.prime-bar-btn{background:#B4D984;color:#000;padding:9px 20px;border-radius:8px;font-weight:700;font-size:13px;transition:.15s}
+.prime-bar-btn:hover{background:#a5cc6e}
+
+/* ─── FOOTER ─── */
+.footer{background:#eff5ef;margin-top:36px;padding:0}
+.footer-main{max-width:1320px;margin:0 auto;padding:60px 20px 0;display:flex;justify-content:space-between;flex-wrap:wrap}
+.footer-col{padding-right:12px}
+.footer-col .heading{font-size:16px;font-weight:700;margin-bottom:20px;text-transform:capitalize;line-height:20px}
+.footer-col a,.footer-col p.flink{display:flex;align-items:center;font-size:13px;color:#000;line-height:20px;font-weight:400;transition:.5s}
+.footer-col a:not(:last-of-type),.footer-col p.flink:not(:last-of-type){margin-bottom:16px}
+.footer-col a:hover{color:#B4D984}
+.footer-col .text-row{display:flex;align-items:center;margin-bottom:16px;line-height:20px}
+.footer-col .text-row svg{margin-right:12px;flex-shrink:0;width:16px;height:auto}
+.footer-col .text-row p{font-size:13px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:48px;padding-bottom:20px}
+.footer-bottom .store-row{display:flex;align-items:center}
+.footer-bottom .store-row a:first-of-type{margin-right:12px}
+.footer-bottom .store-row img{height:35px;width:auto}
+.footer-bottom p{font-size:12px;text-transform:capitalize;flex:1;margin-right:20px;text-align:end}
+.footer-bottom p a{font-weight:bold;display:inline}
+.footer-cats{background:#000;color:#fff;padding:60px 0}
+.footer-cats-inner{max-width:1320px;margin:0 auto;padding:0 20px}
+.footer-cats .heading-2{font-size:13px;font-weight:700;margin-bottom:16px;text-transform:capitalize}
+.footer-cats .grid{display:grid;grid-template-columns:repeat(5,1fr);row-gap:32px}
+.footer-cats a{color:#c7c7c7;font-size:12px;font-weight:400;line-height:1.6;text-transform:capitalize;display:block;margin-bottom:12px;transition:.5s}
+.footer-cats a:hover{color:#B4D984}
+.footer-copyright{background:#000;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.footer-copyright-inner{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+.footer-copyright p{font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ─── MODALS ─── */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:center;justify-content:center}
+.mo.on{display:flex}
+.mo-box{background:#fff;border-radius:18px;padding:28px;max-width:480px;width:92%;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.mo-box h2{font-size:20px;font-weight:700;margin-bottom:6px}
+.mo-box p{font-size:13px;color:#666;margin-bottom:16px}
+.mo-close{float:right;font-size:22px;color:#999;cursor:pointer;padding:0 4px}
+.mo-btn{display:block;width:100%;background:#B4D984;color:#000;padding:13px;border-radius:10px;font-size:14px;font-weight:700;text-align:center;transition:.15s;border:none;cursor:pointer}
+.mo-btn:hover{background:#a5cc6e}
+
+/* PRIME PLANS */
+.pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.pp{border:2px solid #eee;border-radius:12px;padding:16px;cursor:pointer;transition:.15s;position:relative;text-align:center}
+.pp:hover,.pp.sel{border-color:#B4D984;background:#fafdf5}
+.pp.pop::before{content:'Popular';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#B4D984;color:#000;font-size:9px;font-weight:700;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.pp h4{font-size:13px;font-weight:700;margin-bottom:3px}
+.pp .pp-pr{font-size:20px;font-weight:800;color:#6D942E}
+.pp .pp-pr small{font-size:11px;color:#999;font-weight:400}
+.pp ul{margin-top:8px;text-align:left}
+.pp ul li{font-size:10px;color:#555;padding:2px 0}
+.pp ul li::before{content:'✓ ';color:#6D942E;font-weight:700}
+
+/* ─── SILK INTEGRATION ─── */
+.silk-btn{display:flex;align-items:center;gap:6px;background:#0087cd;color:#fff;padding:0 14px;height:40px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:inherit;margin-right:4px}
+.silk-btn:hover{background:#006baa}
+.silk-btn svg{width:16px;height:16px}
+.silk-card{background:linear-gradient(135deg,#0087cd,#006baa);border-radius:16px;padding:20px 24px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin:20px 0;cursor:pointer;transition:.15s}
+.silk-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,135,205,.25)}
+.silk-card-left{display:flex;align-items:center;gap:16px}
+.silk-card-icon{width:48px;height:48px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center}
+.silk-card-info h3{font-size:16px;font-weight:700;margin-bottom:2px}
+.silk-card-info p{font-size:12px;opacity:.7}
+.silk-card-balance{text-align:right}
+.silk-card-balance .amount{font-size:28px;font-weight:800}
+.silk-card-balance .label{font-size:11px;opacity:.6}
+
+/* Silk panel */
+.silk-panel{background:linear-gradient(135deg,#0a1628,#0d2847);min-height:400px;color:#fff;padding:40px 0}
+.silk-nav{display:flex;gap:12px;margin-bottom:32px}
+.silk-nav-item{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 20px;cursor:pointer;transition:.15s;text-align:center;flex:1}
+.silk-nav-item:hover,.silk-nav-item.sn-active{background:rgba(0,135,205,.3);border:1px solid rgba(0,135,205,.4)}
+.silk-nav-item i{display:block;margin-bottom:4px}
+.silk-nav-label{font-size:11px;font-weight:600}
+.sn-account{background:rgba(255,255,255,.08);border-radius:18px;padding:20px;border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.sn-account-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sn-account-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.5px}
+.sn-account-status{font-size:10px;font-weight:700;color:#4ade80}
+.sn-account-balance{font-size:36px;font-weight:800;margin-bottom:4px}
+.sn-account-balance span{font-size:18px;font-weight:400;opacity:.5}
+.sn-package{background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px;border:1px solid rgba(255,255,255,.08);margin-top:14px}
+.sn-package-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sn-package-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0087cd,#00a5f0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sn-progress{background:rgba(255,255,255,.1);border-radius:8px;height:6px;overflow:hidden}
+.sn-progress-fill{height:100%;background:linear-gradient(90deg,#0087cd,#00a5f0);border-radius:8px}
+
+/* Parcel tracking (upgraded) */
+.parcel-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin-bottom:14px;transition:.15s}
+.parcel-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.parcel-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.parcel-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.parcel-title{font-size:14px;font-weight:700;margin-bottom:2px}
+.parcel-track{font-size:11px;color:#999;font-family:monospace}
+.parcel-progress{background:#eee;border-radius:4px;height:6px;overflow:hidden;margin-bottom:8px}
+.parcel-progress-fill{height:100%;border-radius:4px;transition:.3s}
+.parcel-meta{display:flex;justify-content:space-between;font-size:11px;color:#999}
+
+/* Flight cards */
+.flight-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:20px;margin-bottom:14px;transition:.15s;cursor:pointer}
+.flight-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);transform:translateY(-2px)}
+.flight-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.flight-airline{font-size:12px;font-weight:600;color:#999}
+.flight-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px}
+.flight-route{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.flight-city{text-align:center}
+.flight-code{font-size:22px;font-weight:800}
+.flight-time{font-size:13px;color:#888;margin-top:2px}
+.flight-line{flex:1;display:flex;align-items:center;justify-content:center;position:relative;margin:0 20px}
+.flight-line::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:#ddd}
+.flight-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #f5f5f5}
+.flight-info{font-size:12px;color:#888}
+.flight-price{font-size:20px;font-weight:800;color:#6D942E}
+
+/* Booking form */
+.booking-form{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;margin-bottom:20px}
+.booking-row{display:flex;border-bottom:1px solid #f0f0f0}
+.booking-field{flex:1;padding:16px 20px;cursor:pointer;transition:.1s}
+.booking-field:hover{background:#fafdf5}
+.booking-field:not(:last-child){border-right:1px solid #f0f0f0}
+.booking-label{font-size:10px;color:#999;font-weight:500;margin-bottom:2px;text-transform:uppercase}
+.booking-value{font-size:15px;font-weight:700}
+.booking-search{padding:20px;display:flex;gap:12px}
+.booking-search button{flex:1;background:#B4D984;border:none;border-radius:12px;padding:16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.booking-search button:hover{background:#a5cc6e}
+
+/* Digital cards (upgraded) */
+.digital-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px 20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:.15s}
+.digital-card:hover{border-color:#B4D984;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.digital-left{display:flex;align-items:center;gap:14px}
+.digital-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.digital-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.digital-desc{font-size:11px;color:#888}
+.digital-price{font-size:16px;font-weight:800;color:#6D942E}
+
+/* Filter chips */
+.filter-chips{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.filter-chips::-webkit-scrollbar{display:none}
+.filter-chip{padding:8px 16px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid #eee;background:#fff;cursor:pointer;white-space:nowrap;transition:.15s;font-family:inherit}
+.filter-chip:hover{border-color:#B4D984}
+.filter-chip.active{background:#1c1c1c;color:#fff;border-color:#1c1c1c}
+
+/* Map section */
+.map-section{background:#e8eed8;border-radius:16px;min-height:350px;position:relative;overflow:hidden;margin-bottom:20px}
+.map-pin{position:absolute;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff;cursor:pointer;transition:.15s}
+.map-pin:hover{transform:scale(1.15)}
+.map-pin.scooter{background:#B4D984;box-shadow:0 2px 10px rgba(184,212,79,.5)}
+.map-pin.moped{background:#3B6D11;box-shadow:0 2px 10px rgba(59,109,17,.4)}
+.map-scan-btn{position:absolute;bottom:16px;left:16px;right:16px;background:#1c1c1c;border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;color:#fff;font-size:15px;font-weight:700;border:none;font-family:inherit}
+
+/* Tab icons */
+.app-tab i[data-lucide]{width:16px;height:16px;stroke-width:2}
+
+/* Pulse animation for user location */
+@keyframes pulse{0%{transform:scale(1);opacity:.4}50%{transform:scale(1.8);opacity:.1}100%{transform:scale(2.5);opacity:0}}
+
+/* Map pin active state */
+.map-pin.selected{transform:scale(1.3);z-index:5;box-shadow:0 0 0 4px rgba(184,212,79,.4),0 4px 16px rgba(0,0,0,.2)!important}
+.map-pin{transition:transform .2s,box-shadow .2s}
+
+/* ─── TOP BRANDS ─── */
+.brands-row{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;position:relative}
+.brands-row::-webkit-scrollbar{display:none}
+.brand-card{min-width:220px;background:#f5f5f7;border-radius:16px;padding:18px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;flex-shrink:0}
+.brand-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.brand-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand-logo{height:20px;object-fit:contain}
+.brand-disc{font-size:22px;font-weight:800;color:#000}
+.brand-disc small{font-size:13px;font-weight:500;color:#666}
+.brand-card img.brand-prod{width:100%;height:140px;object-fit:contain}
+.brand-fire{position:absolute;font-size:18px}
+.brands-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;background:#fff;border:1px solid #eee;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1);z-index:3;transition:.15s}
+.brands-arrow:hover{box-shadow:0 4px 16px rgba(0,0,0,.15)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .tgrid,.trvl-grid{grid-template-columns:repeat(2,1fr)}
+  .groc-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-main{flex-direction:column;gap:28px}
+  .footer-cats .grid{grid-template-columns:repeat(3,1fr)}
+  .hero-slide{min-height:240px;padding:28px 32px}
+  .hero-slide h1{font-size:28px}
+  .gz-hero{flex-direction:column;text-align:center;padding:24px}
+  .prime-bar{flex-direction:column;gap:12px;text-align:center}
+  .pp-grid{grid-template-columns:1fr}
+  .cat-sidebar{display:none}
+  .hero-section{padding:12px 20px 0}
+}
+@media(max-width:600px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid,.trvl-grid,.dgrid{grid-template-columns:repeat(2,1fr)}
+  .trvl-cats{grid-template-columns:repeat(2,1fr)}
+  .tr-grid,.gz-grid{grid-template-columns:1fr}
+  .groc-grid{grid-template-columns:repeat(3,1fr)}
+  .banners{grid-template-columns:1fr}
+  .footer-cats .grid{grid-template-columns:1fr 1fr}
+  .hdr-btn span:not(.icon):not(.cart-count){display:none}
+  .hdr-btn{padding:0 8px}
+  .hdr-btn svg{margin-right:0}
+  .header-inner{gap:10px}
+  .search-wrap{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ TOP BAR ════════ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div></div>
+    <div class="topbar-right">
+      <div class="lang-sw" style="gap:8px">
+        <span style="font-size:12px;font-weight:600;color:#fff">GEO</span>
+        <div class="lang-toggle" onclick="toggleLang()" style="width:40px;height:22px;background:#B4D984;border-radius:11px;position:relative;cursor:pointer;transition:.3s">
+          <div id="langDot" style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:20px;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ HEADER ════════ -->
+<header class="header">
+  <div class="header-inner">
+    <!-- VELI STORE Logo (exact from veli.store) -->
+    <a class="logo" href="#" onclick="go('shop');return false" title="Veli Store Logo">
+      <svg width="133" height="34" viewBox="0 0 133 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M127.179 14.5614C130.173 14.5614 132.599 12.16 132.599 9.1977C132.599 6.2354 130.173 3.83398 127.179 3.83398C124.186 3.83398 121.76 6.2354 121.76 9.1977C121.76 12.16 124.186 14.5614 127.179 14.5614Z" fill="currentColor"/><path d="M127.179 29.3114C130.173 29.3114 132.599 26.91 132.599 23.9477C132.599 20.9854 130.173 18.584 127.179 18.584C124.186 18.584 121.76 20.9854 121.76 23.9477C121.76 26.91 124.186 29.3114 127.179 29.3114Z" fill="currentColor"/><path d="M23.6465 33.9826L36.8292 0H23.6465V33.9826Z" fill="currentColor"/><path d="M66.9961 33.9828H89.5075L92.9849 25.0186H66.9961V33.9828Z" fill="currentColor"/><path d="M66.9961 0V25.0183L76.7014 0H66.9961Z" fill="currentColor"/><path d="M0 0L13.1827 33.9826H23.6456L10.4629 0H0Z" fill="currentColor"/><path d="M105.468 8.98385H112.997L116.503 0H94.6988L94.6855 8.98385H102.226V25.0183H94.6855V34H113.011L116.503 25.0183H105.468V8.98385Z" fill="currentColor"/><path d="M61.8279 8.95115L65.2855 0H38.5391V33.9826H61.8081L65.2855 25.0183H41.7786V20.6681H57.2692L60.2159 13.0704H41.7786V8.95115H61.8279Z" fill="currentColor"/></svg>
+    </a>
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.417 1.167A5.25 5.25 0 1 0 6.417 11.667 5.25 5.25 0 0 0 6.417 1.167Z" stroke="#000" stroke-width="1.3"/><path d="M10.5 10.5L12.833 12.833" stroke="#000" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <!-- Header actions -->
+    <div class="hdr-actions">
+      <button class="silk-btn" type="button" onclick="go('silknet')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        My Silknet
+      </button>
+      <button class="hdr-btn cart-btn" type="button" onclick="openCart()">
+        <span class="icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 12.25a.583.583 0 1 1 0 1.167.583.583 0 0 1 0-1.167ZM11.083 12.25a.583.583 0 1 1 0 1.167.583.583 0 0 1 0-1.167ZM1.167.583h1.75l1.867 9.334h6.766L13.417 3.5H3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="cart-count" id="cBadge">0</span>
+        </span>
+        <span>Cart</span>
+      </button>
+      <button class="hdr-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11.667 12.25v-1.167A2.333 2.333 0 0 0 9.333 8.75H4.667a2.333 2.333 0 0 0-2.334 2.333v1.167"/><circle cx="7" cy="4.083" r="2.333"/></svg>
+        <span>Log in</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ SUPER APP TABS ════════ -->
+<nav class="app-tabs">
+  <div class="app-tabs-inner">
+    <div class="app-tab on" onclick="go('shop')"><i data-lucide="shopping-cart"></i> E-Commerce</div>
+    <div class="app-tab" onclick="go('gzavnili')"><i data-lucide="package"></i> Gzavnili <span class="badge-new">NEW</span></div>
+    <div class="app-tab" onclick="go('grocery')"><i data-lucide="apple"></i> Grocery <span class="badge-new">NEW</span></div>
+    <div class="app-tab" onclick="go('tickets')"><i data-lucide="ticket"></i> Tickets</div>
+    <div class="app-tab" onclick="go('digital')"><i data-lucide="gamepad-2"></i> Digital</div>
+    <div class="app-tab" onclick="go('tourism')"><i data-lucide="plane"></i> Tourism</div>
+    <div class="app-tab" onclick="go('transport')"><i data-lucide="zap"></i> Transport</div>
+    <div class="app-tab" onclick="go('alcohol')"><i data-lucide="wine"></i> Alcohol & Bar <span class="badge-new">NEW</span></div>
+    <div class="app-tab" onclick="go('silknet')"><i data-lucide="wifi"></i> My Silknet <span class="badge-new">NEW</span></div>
+    <div class="app-tab" onclick="openPrime()" style="color:#6D942E"><svg width="16" height="16" viewBox="0 0 24 24" fill="#6D942E" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg> VELI PRIME</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SHOP PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-shop" class="panel on">
+
+<div class="hero-section">
+  <!-- Category sidebar with arrow navigation -->
+  <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;align-items:center">
+    <button id="catUp" onclick="catPrev()" style="width:148px;height:32px;background:#f5f5f7;border:1px solid #eee;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;opacity:.3" title="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+    <div class="cat-sidebar">
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/veli-veb-imag%E1%83%94%E1%83%A0%E1%83%92%E1%83%A4%E1%83%94%E1%83%A0%E1%83%92%E1%83%94%E1%83%AC%E1%83%A0%E1%83%92e.png" alt=""><span>Vouchers</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/Group_45183%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%AE%E1%83%98.png" alt=""><span>Electronics</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%A1%E1%83%98%E1%83%9A%E1%83%90%E1%83%9B%E1%83%90%E1%83%96%E1%83%94_%E1%83%93%E1%83%90_%E1%83%97%E1%83%90%E1%83%95%E1%83%98%E1%83%A1_%E1%83%9B%E1%83%9D%E1%83%95%E1%83%9A%E1%83%90_%E1%83%9B%E1%83%94%E1%83%98%E1%83%9C%E1%83%98....webp" alt=""><span>Beauty & Care</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98_%E1%83%93%E1%83%90_%E1%83%94%E1%83%96%E1%83%9D__.webp" alt=""><span>Home & Garden</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%95%E1%83%98%E1%83%AF%E1%83%94%E1%83%A2.png" alt=""><span>Gifts</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/Group_%E1%83%90%E1%83%93%E1%83%A1%E1%83%90%E1%83%A1%E1%83%93%E1%83%A2%E1%83%90%E1%83%9C%E1%83%A1%E1%83%90%E1%83%AA%E1%83%9B%E1%83%9A%E1%83%94%E1%83%91%E1%83%9844884.webp" alt=""><span>Clothing</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%A1%E1%83%90%E1%83%97%E1%83%90%E1%83%9B%E1%83%90%E1%83%A8%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%E1%83%98_.webp" alt=""><span>Toys & Games</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%AA%E1%83%AE%E1%83%9D%E1%83%95%E1%83%94%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1_%E1%83%9B%E1%83%9D%E1%83%95%E1%83%9A%E1%83%90___1.webp" alt=""><span>Pets</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%9B%E1%83%A8%E1%83%9D%E1%83%91%E1%83%94%E1%83%9A%E1%83%98_%E1%83%93%E1%83%90_%E1%83%91%E1%83%90%E1%83%95%E1%83%A8%E1%83%95%E1%83%98_.webp" alt=""><span>Parent & Child</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/Group_43630%E1%83%9Csaxlis_movla.png" alt=""><span>Household</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/vij2%E1%83%90%E1%83%9B_%E1%83%95%E1%83%98%E1%83%AF%E1%83%94%E1%83%A2%E1%83%94%E1%83%91%E1%83%A1.png" alt=""><span>Sport</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%AC%E1%83%98%E1%83%92%E1%83%9C%E1%83%94%E1%83%91%E1%83%98._..webp" alt=""><span>Books</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%91%E1%83%90%E1%83%A0%E1%83%98_%E1%83%93%E1%83%90_%E1%83%9B%E1%83%94%E1%83%A2%E1%83%98_main_page.webp" alt=""><span>Bar & More</span></div>
+      <div class="cat-thumb"><img src="https://media.veli.store/media/product_category/%E1%83%95%E1%83%98%E1%83%95%E1%83%9C%E1%83%AC%E1%83%98%E1%83%94%E1%83%91%E1%83%AC%E1%83%91%E1%83%A2342%E1%83%A22%E1%83%A2342%E1%83%A234%E1%83%A2%E1%83%98.png" alt=""><span>Repair & Tools</span></div>
+    </div>
+    <button id="catDown" onclick="catNext()" style="width:148px;height:32px;background:#f5f5f7;border:1px solid #eee;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s" title="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <a href="#" onclick="go('allcats');return false" style="font-size:11px;color:#6D942E;font-weight:600;margin-top:2px">All Categories →</a>
+  </div>
+  <!-- Hero banner slider -->
+  <div class="hero-main">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide-img"><img src="https://media.veli.store/media/bodybuilder/banners/Wide_Sliddasdser_Banner-3.webp" alt="Banner"></div>
+      <div class="hero-slide-img" style="display:none"><img src="https://media.veli.store/media/bodybuilder/banners/Wide_Sliderdeski_Banner.webp" alt="Banner"></div>
+      <div class="hero-slide-img" style="display:none"><img src="https://media.veli.store/media/bodybuilder/banners/Wide_Slider_qarTulBanner-5.webp" alt="Banner"></div>
+      <div class="hero-slide-img" style="display:none"><img src="https://media.veli.store/media/bodybuilder/banners/Wide_Slidasdasdasder_Banner-4.webp" alt="Banner"></div>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <span class="dot on" onclick="goSlide(0)"></span>
+      <span class="dot" onclick="goSlide(1)"></span>
+      <span class="dot" onclick="goSlide(2)"></span>
+      <span class="dot" onclick="goSlide(3)"></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- SILK CARD WIDGET -->
+  <div class="silk-card" onclick="go('silknet')">
+    <div class="silk-card-left">
+      <div class="silk-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+      <div class="silk-card-info">
+        <h3>My Silknet</h3>
+        <p>ულიმიტო ინტერნეტი · 7 დღე · აქტიური</p>
+      </div>
+    </div>
+    <div class="silk-card-balance">
+      <div class="amount">24.50₾</div>
+      <div class="label">ბალანსი</div>
+    </div>
+  </div>
+
+  <!-- PRIME BAR -->
+  <div class="prime-bar">
+    <div class="prime-bar-left">
+      <div class="prime-logo">VELI PRIME</div>
+      <div><h3>Free delivery · 10% cashback · Exclusive prices</h3><p>Subscribe and save monthly</p></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="pr">14.99₾ <small>/mo</small></div>
+      <button class="prime-bar-btn" onclick="openPrime()">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- BANNERS -->
+  <div class="banners">
+    <div class="bnr" style="background:#f5f5f7;padding:0"><img src="https://media.veli.store/media/bodybuilder/banners/3sachukrebi.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+    <div class="bnr" style="background:#f5f5f7;padding:0"><img src="https://media.veli.store/media/bodybuilder/banners/Groadidasup_44812.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+    <div class="bnr" style="background:#f5f5f7;padding:0"><img src="https://media.veli.store/media/bodybuilder/banners/Groupefef_44813.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+  </div>
+
+  <!-- TOP BRANDS -->
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title" style="font-size:22px;font-weight:800">TOP BRANDS</h2></div>
+    <div style="position:relative">
+      <div class="brands-row" id="brandsRow">
+        <div class="brand-card">
+          <div class="brand-top"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" class="brand-logo" alt="Adidas"><div class="brand-disc">50%<small>-მდე</small></div></div>
+          <span class="brand-fire" style="bottom:60px;left:14px">🔥</span><span class="brand-fire" style="top:14px;right:14px">🔥</span>
+          <img class="brand-prod" src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/fbaf991a78bc4896a3e9a7e800755571_9366/Samba_OG_Shoes_Black_B75807_01_standard.jpg" alt="Adidas">
+        </div>
+        <div class="brand-card">
+          <div class="brand-top"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" class="brand-logo" alt="Nike"><div class="brand-disc">50%<small>-მდე</small></div></div>
+          <span class="brand-fire" style="bottom:50px;left:50px">🔥</span><span class="brand-fire" style="top:50px;right:14px">🔥</span>
+          <img class="brand-prod" src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b1bcb30a-6654-4c8e-90b0-7f77f9c0e4c0/sportswear-tech-fleece-windrunner-full-zip-hoodie-Rf8mpx.png" alt="Nike">
+        </div>
+        <div class="brand-card">
+          <div class="brand-top"><span style="font-size:13px;font-weight:700;color:#333">Kingsport Int.</span><div class="brand-disc">70%<small>-მდე</small></div></div>
+          <span class="brand-fire" style="bottom:70px;right:14px">🔥</span><span class="brand-fire" style="top:14px;left:14px">🔥</span>
+          <img class="brand-prod" src="https://media.veli.store/media/product_category/%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98_%E1%83%93%E1%83%90_%E1%83%94%E1%83%96%E1%83%9D__.webp" alt="Home">
+        </div>
+        <div class="brand-card">
+          <div class="brand-top"><span style="font-size:12px;font-weight:700;color:#333">SONGMICS HOME</span><div class="brand-disc">40%</div></div>
+          <span class="brand-fire" style="bottom:50px;left:14px">🔥</span><span class="brand-fire" style="top:40px;right:14px">🔥</span>
+          <img class="brand-prod" src="https://media.veli.store/media/product_category/%E1%83%A1%E1%83%90%E1%83%97%E1%83%90%E1%83%9B%E1%83%90%E1%83%A8%E1%83%9D%E1%83%94%E1%83%91%E1%83%98%E1%83%98_.webp" alt="SONGMICS">
+        </div>
+        <div class="brand-card">
+          <div class="brand-top"><span style="font-size:13px;font-weight:700;color:#333">FLORA</span><div class="brand-disc">35%<small>-მდე</small></div></div>
+          <span class="brand-fire" style="bottom:60px;right:20px">🔥</span><span class="brand-fire" style="top:14px;left:60px">🔥</span>
+          <img class="brand-prod" src="https://media.veli.store/media/product_category/%E1%83%95%E1%83%98%E1%83%AF%E1%83%94%E1%83%A2.png" alt="Flora">
+        </div>
+        <div class="brand-card">
+          <div class="brand-top"><span style="font-size:13px;font-weight:700;color:#333">Samsung</span><div class="brand-disc">30%<small>-მდე</small></div></div>
+          <span class="brand-fire" style="bottom:50px;left:14px">🔥</span>
+          <img class="brand-prod" src="https://media.veli.store/media/product_category/Group_45183%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%AE%E1%83%98.png" alt="Samsung">
+        </div>
+      </div>
+      <button class="brands-arrow" onclick="document.getElementById('brandsRow').scrollBy({left:240,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title">Top Products</h2><a class="sec-link" href="#">See all →</a></div>
+    <div class="pgrid">
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-15%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Samsung</div><div class="pcard-name">Galaxy S24 Ultra 256GB</div><div class="pcard-prices"><span class="pcard-price">2,899₾</span><span class="pcard-old">3,399₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>241₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Galaxy S24 Ultra',2899)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Apple</div><div class="pcard-name">iPhone 15 Pro 256GB</div><div class="pcard-prices"><span class="pcard-price">3,499₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>291₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('iPhone 15 Pro',3499)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-20%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Sony</div><div class="pcard-name">WH-1000XM5 Wireless Headphones</div><div class="pcard-prices"><span class="pcard-price">899₾</span><span class="pcard-old">1,099₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>75₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Sony WH-1000XM5',899)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Apple</div><div class="pcard-name">MacBook Air M3 15"</div><div class="pcard-prices"><span class="pcard-price">4,299₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>358₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('MacBook Air M3',4299)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-10%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Dyson</div><div class="pcard-name">V15 Detect Absolute</div><div class="pcard-prices"><span class="pcard-price">2,190₾</span><span class="pcard-old">2,490₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>182₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Dyson V15',2190)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-8%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Sony</div><div class="pcard-name">PlayStation 5 Slim Digital</div><div class="pcard-prices"><span class="pcard-price">1,599₾</span><span class="pcard-old">1,749₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>133₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('PS5 Slim',1599)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-25%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Samsung</div><div class="pcard-name">Neo QLED 4K 55" Smart TV</div><div class="pcard-prices"><span class="pcard-price">2,499₾</span><span class="pcard-old">3,299₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>208₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Samsung TV 55',2499)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1603993097397-89c963e325c7?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Xiaomi</div><div class="pcard-name">Robot Vacuum X20 Pro</div><div class="pcard-prices"><span class="pcard-price">750₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>62₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Robot Vacuum X20',750)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-30%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Philips</div><div class="pcard-name">Airfryer XXL 6.2L</div><div class="pcard-prices"><span class="pcard-price">189₾</span><span class="pcard-old">269₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>16₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Philips Airfryer',189)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">JBL</div><div class="pcard-name">Charge 5 Bluetooth Speaker</div><div class="pcard-prices"><span class="pcard-price">399₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>33₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('JBL Charge 5',399)">+</button></div>
+    </div>
+  </div>
+
+  <!-- BANNERS 2 -->
+  <div class="banners">
+    <div class="bnr" style="background:#f5f5f7;padding:0"><img src="https://media.veli.store/media/bodybuilder/banners/Grofweweup_44822.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+    <div class="bnr" style="background:#f5f5f7;padding:0"><img src="https://media.veli.store/media/bodybuilder/banners/Groubrkap_44819.webp" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+    <div class="bnr" style="background:#f5f5f7;padding:0"><img src="https://media.veli.store/media/bodybuilder/banners/Group_45021hasbro.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+  </div>
+
+  <!-- MORE PRODUCTS -->
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title">New Arrivals</h2><a class="sec-link" href="#">See all →</a></div>
+    <div class="pgrid">
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Apple</div><div class="pcard-name">Watch Series 9 45mm GPS</div><div class="pcard-prices"><span class="pcard-price">1,199₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>100₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Apple Watch S9',1199)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-12%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">LG</div><div class="pcard-name">27" UltraGear QHD Gaming Monitor</div><div class="pcard-prices"><span class="pcard-price">899₾</span><span class="pcard-old">1,029₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>75₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('LG Monitor 27',899)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">De'Longhi</div><div class="pcard-name">Magnifica S Coffee Machine</div><div class="pcard-prices"><span class="pcard-price">1,650₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>137₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('DeLonghi Coffee',1650)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-20%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Nike</div><div class="pcard-name">Air Max 90 Essential</div><div class="pcard-prices"><span class="pcard-price">299₾</span><span class="pcard-old">379₾</span></div></div><button class="pcard-add" onclick="event.stopPropagation();add('Nike Air Max 90',299)">+</button></div>
+      <div class="pcard"><div class="pcard-img" style="background:#f7f7f7"><img src="https://images.unsplash.com/photo-1557318041-1ce374d55ebf?w=300&h=300&fit=crop" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Philips</div><div class="pcard-name">Hue Starter Kit E27</div><div class="pcard-prices"><span class="pcard-price">249₾</span></div><div class="pcard-inst"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect x="0.5" y="0.5" width="13" height="9" rx="1.5" stroke="#d3c0bb" stroke-width="1"/><line x1="0.5" y1="3.5" x2="13.5" y2="3.5" stroke="#d3c0bb" stroke-width="1"/></svg>21₾/mo</div></div><button class="pcard-add" onclick="event.stopPropagation();add('Philips Hue Kit',249)">+</button></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- GZAVNILI PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-gzavnili" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="gz-hero">
+      <div><h2><i data-lucide="package" style="width:26px;height:26px;display:inline;vertical-align:middle;margin-right:6px"></i> VELI Gzavnili × ONEX</h2><p>საერთაშორისო შოპინგი მარტივად. შეუკვეთე ნებისმიერი ქვეყნიდან, მიიღე 3-7 სამუშაო დღეში.</p><a class="hero-btn" style="background:#fff;color:#e04a2a;margin-top:14px;display:inline-block">შეუკვეთე →</a></div>
+      <div><i data-lucide="package" style="width:72px;height:72px;color:rgba(255,255,255,.3)"></i></div>
+    </div>
+    <div class="filter-chips">
+      <button class="filter-chip active">აქტიური</button>
+      <button class="filter-chip">მიწოდებული</button>
+      <button class="filter-chip">ახალი გაგზავნა</button>
+    </div>
+
+    <!-- Parcel Tracking Cards (from mobile demo) -->
+    <div class="parcel-card">
+      <div class="parcel-top">
+        <div class="parcel-icon" style="background:rgba(52,152,219,.12)"><i data-lucide="package" style="width:22px;height:22px;color:#2980b9"></i></div>
+        <div><div class="parcel-title">Amazon US — AirPods Pro 2</div><div class="parcel-track">VL-2026-8834-US</div></div>
+      </div>
+      <div class="parcel-progress"><div class="parcel-progress-fill" style="width:75%;background:#2980b9"></div></div>
+      <div class="parcel-meta"><span>საბაჟოზე</span><span>მოსვლა: 20 მარ</span></div>
+    </div>
+    <div class="parcel-card">
+      <div class="parcel-top">
+        <div class="parcel-icon" style="background:rgba(184,212,79,.12)"><i data-lucide="truck" style="width:22px;height:22px;color:#6b8a1f"></i></div>
+        <div><div class="parcel-title">ZARA — ტანსაცმელი</div><div class="parcel-track">VL-2026-7721-EU</div></div>
+      </div>
+      <div class="parcel-progress"><div class="parcel-progress-fill" style="width:40%;background:#B4D984"></div></div>
+      <div class="parcel-meta"><span>ტრანზიტში</span><span>მოსვლა: 25 მარ</span></div>
+    </div>
+    <div class="parcel-card">
+      <div class="parcel-top">
+        <div class="parcel-icon" style="background:rgba(243,156,18,.12)"><i data-lucide="box" style="width:22px;height:22px;color:#e67e22"></i></div>
+        <div><div class="parcel-title">AliExpress — Phone Case</div><div class="parcel-track">VL-2026-5549-CN</div></div>
+      </div>
+      <div class="parcel-progress"><div class="parcel-progress-fill" style="width:15%;background:#e67e22"></div></div>
+      <div class="parcel-meta"><span>გამოგზავნილი</span><span>მოსვლა: 2 აპრ</span></div>
+    </div>
+
+    <button style="width:100%;background:#B4D984;border:none;border-radius:14px;padding:16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px" onclick="alert('ახალი ამანათის დამატება')"><i data-lucide="plus" style="width:18px;height:18px"></i> ახალი ამანათის დამატება</button>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title"><i data-lucide="globe" style="width:20px;height:20px;color:#6D942E;margin-right:6px"></i> სერვისები</h2></div>
+    <div class="gz-grid">
+      <div class="gz-card"><div class="ico"><i data-lucide="globe" style="width:28px;height:28px;color:#2980b9"></i></div><h3>200+ ქვეყანა</h3><p>Amazon, eBay, AliExpress — ნებისმიერი ონლაინ მაღაზიიდან</p></div>
+      <div class="gz-card"><div class="ico"><i data-lucide="plane" style="width:28px;height:28px;color:#e67e22"></i></div><h3>სწრაფი მიწოდება</h3><p>ავია 3-5 დღე, სტანდარტი 7-14 დღე</p></div>
+      <div class="gz-card"><div class="ico"><i data-lucide="map-pin" style="width:28px;height:28px;color:#27ae60"></i></div><h3>რეგიონული საწყობები</h3><p>თბილისი, ქუთაისი, ბათუმი</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- GROCERY PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-grocery" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="hero-slide" style="background:linear-gradient(135deg,#11998e,#38ef7d);border-radius:16px;margin-bottom:24px;color:#fff">
+      <div><h1 style="color:#fff">🥑 Grocery Express</h1><p style="color:rgba(255,255,255,.9)">Fresh groceries delivered to your door in 30 minutes. Best prices guaranteed.</p><a class="hero-btn" style="background:#fff;color:#11998e">Order now →</a></div>
+    </div>
+    <div class="sec-head"><h2 class="sec-title">Categories</h2></div>
+    <div class="groc-grid">
+      <div class="groc" onclick="add('Apples 1kg',4.5)"><div class="g-ico">🍎</div><div class="g-nm">Apples</div><div class="g-pr">4.50₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Bananas 1kg',5.9)"><div class="g-ico">🍌</div><div class="g-nm">Bananas</div><div class="g-pr">5.90₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Milk 1L',3.2)"><div class="g-ico">🥛</div><div class="g-nm">Milk</div><div class="g-pr">3.20₾</div><div class="g-u">1 liter</div></div>
+      <div class="groc" onclick="add('Bread',1.5)"><div class="g-ico">🍞</div><div class="g-nm">Bread</div><div class="g-pr">1.50₾</div><div class="g-u">1 pc</div></div>
+      <div class="groc" onclick="add('Eggs 10pc',5.5)"><div class="g-ico">🥚</div><div class="g-nm">Eggs</div><div class="g-pr">5.50₾</div><div class="g-u">10 pcs</div></div>
+      <div class="groc" onclick="add('Cheese 1kg',15.9)"><div class="g-ico">🧀</div><div class="g-nm">Cheese</div><div class="g-pr">15.90₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Chicken 1kg',12.9)"><div class="g-ico">🍗</div><div class="g-nm">Chicken</div><div class="g-pr">12.90₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Tomatoes 1kg',6.5)"><div class="g-ico">🍅</div><div class="g-nm">Tomatoes</div><div class="g-pr">6.50₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Potatoes 1kg',2.5)"><div class="g-ico">🥔</div><div class="g-nm">Potatoes</div><div class="g-pr">2.50₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Onion 1kg',2.9)"><div class="g-ico">🧅</div><div class="g-nm">Onion</div><div class="g-pr">2.90₾</div><div class="g-u">1 kg</div></div>
+      <div class="groc" onclick="add('Water 6pk',4.5)"><div class="g-ico">💧</div><div class="g-nm">Water</div><div class="g-pr">4.50₾</div><div class="g-u">6 bottles</div></div>
+      <div class="groc" onclick="add('Coffee 250g',18.9)"><div class="g-ico">☕</div><div class="g-nm">Coffee</div><div class="g-pr">18.90₾</div><div class="g-u">250g</div></div>
+    </div>
+    <div style="margin-top:20px;background:#f8faf5;border-radius:14px;padding:20px;display:flex;align-items:center;gap:16px">
+      <span style="font-size:36px">⏱️</span>
+      <div><h3 style="font-size:15px;font-weight:700">30 min delivery</h3><p style="font-size:12px;color:#888">Min order: 20₾ · Delivery fee: 3₾ · FREE for PRIME members</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TICKETS PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-tickets" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title"><i data-lucide="ticket" style="width:22px;height:22px;color:#6D942E;margin-right:6px"></i> ბილეთები</h2><a class="sec-link" href="#">ყველა →</a></div>
+    <div class="filter-chips">
+      <button class="filter-chip active">ყველა</button>
+      <button class="filter-chip">კონცერტი</button>
+      <button class="filter-chip">სპორტი</button>
+      <button class="filter-chip">კინო</button>
+      <button class="filter-chip">თეატრი</button>
+    </div>
+    <div class="tgrid">
+      <div class="tcard" onclick="add('Jazz Festival',85)"><div class="tcard-img" style="background:url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=500&h=300&fit=crop') center/cover"><div style="position:absolute;top:10px;right:10px;background:rgba(184,212,79,.9);color:#1c1c1c;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">კონცერტი</div></div><div class="tcard-body"><h3>Tbilisi Jazz Festival</h3><div class="tcard-date"><i data-lucide="calendar" style="width:12px;height:12px;display:inline"></i> 28 მარ 2026 · 20:00</div><div class="tcard-row"><span class="tcard-pr">85₾-დან</span><span class="tcard-loc"><i data-lucide="map-pin" style="width:11px;height:11px;display:inline"></i> ფილარმონია</span></div></div></div>
+      <div class="tcard" onclick="add('Dinamo vs Shakhtar',120)"><div class="tcard-img" style="background:url('https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=500&h=300&fit=crop') center/cover"><div style="position:absolute;top:10px;right:10px;background:rgba(52,152,219,.9);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">სპორტი</div></div><div class="tcard-body"><h3>დინამო vs შახტარი</h3><div class="tcard-date"><i data-lucide="calendar" style="width:12px;height:12px;display:inline"></i> 2 აპრ 2026 · 19:00</div><div class="tcard-row"><span class="tcard-pr">120₾</span><span class="tcard-loc"><i data-lucide="map-pin" style="width:11px;height:11px;display:inline"></i> დინამო არენა</span></div></div></div>
+      <div class="tcard" onclick="add('Imagine Dragons',250)"><div class="tcard-img" style="background:url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=500&h=300&fit=crop') center/cover"><div style="position:absolute;top:10px;right:10px;background:rgba(184,212,79,.9);color:#1c1c1c;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">კონცერტი</div></div><div class="tcard-body"><h3>Imagine Dragons</h3><div class="tcard-date"><i data-lucide="calendar" style="width:12px;height:12px;display:inline"></i> 15 ივლ 2026 · 20:00</div><div class="tcard-row"><span class="tcard-pr">250₾-დან</span><span class="tcard-loc"><i data-lucide="map-pin" style="width:11px;height:11px;display:inline"></i> დინამო არენა</span></div></div></div>
+      <div class="tcard" onclick="add('Oppenheimer IMAX',22)"><div class="tcard-img" style="background:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&h=300&fit=crop') center/cover"><div style="position:absolute;top:10px;right:10px;background:rgba(243,156,18,.9);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">კინო</div></div><div class="tcard-body"><h3>Oppenheimer IMAX</h3><div class="tcard-date"><i data-lucide="calendar" style="width:12px;height:12px;display:inline"></i> დღეს · 18:30, 21:00</div><div class="tcard-row"><span class="tcard-pr">22₾</span><span class="tcard-loc"><i data-lucide="map-pin" style="width:11px;height:11px;display:inline"></i> Cavea Gallery</span></div></div></div>
+      <div class="tcard" onclick="add('Hamlet',45)"><div class="tcard-img" style="background:url('https://images.unsplash.com/photo-1503095396549-807759245b35?w=500&h=300&fit=crop') center/cover"><div style="position:absolute;top:10px;right:10px;background:rgba(155,89,182,.9);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">თეატრი</div></div><div class="tcard-body"><h3>ჰამლეტი — რუსთაველი</h3><div class="tcard-date"><i data-lucide="calendar" style="width:12px;height:12px;display:inline"></i> 5 აპრ 2026 · 19:00</div><div class="tcard-row"><span class="tcard-pr">45₾</span><span class="tcard-loc"><i data-lucide="map-pin" style="width:11px;height:11px;display:inline"></i> რუსთაველის თეატრი</span></div></div></div>
+      <div class="tcard" onclick="add('Swan Lake',80)"><div class="tcard-img" style="background:url('https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=500&h=300&fit=crop') center/cover"><div style="position:absolute;top:10px;right:10px;background:rgba(155,89,182,.9);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">თეატრი</div></div><div class="tcard-body"><h3>ბალეტი: გედების ტბა</h3><div class="tcard-date"><i data-lucide="calendar" style="width:12px;height:12px;display:inline"></i> 28 მარ 2026 · 19:00</div><div class="tcard-row"><span class="tcard-pr">80₾</span><span class="tcard-loc"><i data-lucide="map-pin" style="width:11px;height:11px;display:inline"></i> ოპერა</span></div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- DIGITAL PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-digital" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title"><i data-lucide="gamepad-2" style="width:22px;height:22px;color:#6D942E;margin-right:6px"></i> ციფრული პროდუქტები</h2></div>
+    <div class="filter-chips">
+      <button class="filter-chip active">ყველა</button>
+      <button class="filter-chip">თამაშები</button>
+      <button class="filter-chip">გამოწერები</button>
+      <button class="filter-chip">Gift Cards</button>
+    </div>
+    <div class="digital-card" onclick="add('Netflix Premium',45)">
+      <div class="digital-left"><div class="digital-icon" style="background:rgba(52,152,219,.12)"><i data-lucide="tv" style="width:22px;height:22px;color:#2980b9"></i></div><div><div class="digital-name">Netflix Premium</div><div class="digital-desc">4K + 4 ეკრანი · 1 თვე</div></div></div>
+      <div class="digital-price">45₾</div>
+    </div>
+    <div class="digital-card" onclick="add('Spotify Premium',25)">
+      <div class="digital-left"><div class="digital-icon" style="background:rgba(184,212,79,.12)"><i data-lucide="music" style="width:22px;height:22px;color:#6b8a1f"></i></div><div><div class="digital-name">Spotify Premium</div><div class="digital-desc">ოჯახური გეგმა · 1 თვე</div></div></div>
+      <div class="digital-price">25₾</div>
+    </div>
+    <div class="digital-card" onclick="add('PlayStation Plus',159)">
+      <div class="digital-left"><div class="digital-icon" style="background:rgba(155,89,182,.12)"><i data-lucide="gamepad-2" style="width:22px;height:22px;color:#8e44ad"></i></div><div><div class="digital-name">PlayStation Plus</div><div class="digital-desc">Essential · 12 თვე</div></div></div>
+      <div class="digital-price">159₾</div>
+    </div>
+    <div class="digital-card" onclick="add('Steam Gift Card',145)">
+      <div class="digital-left"><div class="digital-icon" style="background:rgba(243,156,18,.12)"><i data-lucide="gift" style="width:22px;height:22px;color:#e67e22"></i></div><div><div class="digital-name">Steam Gift Card</div><div class="digital-desc">50$ ბალანსი</div></div></div>
+      <div class="digital-price">145₾</div>
+    </div>
+    <div class="digital-card" onclick="add('YouTube Premium',22)">
+      <div class="digital-left"><div class="digital-icon" style="background:rgba(231,76,60,.12)"><i data-lucide="youtube" style="width:22px;height:22px;color:#e74c3c"></i></div><div><div class="digital-name">YouTube Premium</div><div class="digital-desc">რეკლამის გარეშე · 1 თვე</div></div></div>
+      <div class="digital-price">22₾</div>
+    </div>
+    <div class="digital-card" onclick="add('Apple Gift Card',285)">
+      <div class="digital-left"><div class="digital-icon" style="background:rgba(26,188,156,.12)"><i data-lucide="credit-card" style="width:22px;height:22px;color:#16a085"></i></div><div><div class="digital-name">Apple Gift Card</div><div class="digital-desc">100$ ბალანსი</div></div></div>
+      <div class="digital-price">285₾</div>
+    </div>
+  </div>
+  <div class="sec" style="padding-top:0">
+    <div class="sec-head"><h2 class="sec-title"><i data-lucide="smartphone" style="width:22px;height:22px;color:#6D942E;margin-right:6px"></i> მობაილ შევსება</h2></div>
+    <div class="dgrid">
+      <div class="dcard" style="border-color:#0d5fa5" onclick="add('Silknet top-up',10)"><div class="d-ico"><i data-lucide="wifi" style="width:28px;height:28px;color:#0d5fa5"></i></div><h3>Silknet</h3><p>ბალანსის შევსება</p></div>
+      <div class="dcard" style="border-color:#e4002b" onclick="add('Magti top-up',10)"><div class="d-ico"><i data-lucide="signal" style="width:28px;height:28px;color:#e4002b"></i></div><h3>Magticom</h3><p>ბალანსის შევსება</p></div>
+      <div class="dcard" style="border-color:#ff6200" onclick="add('Beeline top-up',10)"><div class="d-ico"><i data-lucide="radio" style="width:28px;height:28px;color:#ff6200"></i></div><h3>Beeline</h3><p>ბალანსის შევსება</p></div>
+      <div class="dcard" style="border-color:#333" onclick="add('Cellfie top-up',10)"><div class="d-ico"><i data-lucide="phone" style="width:28px;height:28px;color:#333"></i></div><h3>Cellfie</h3><p>ბალანსის შევსება</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TOURISM PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-tourism" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title"><i data-lucide="plane" style="width:22px;height:22px;color:#6D942E;margin-right:6px"></i> მოგზაურობა</h2></div>
+    <div class="trvl-cats">
+      <div class="trvl-cat"><div class="t-ico"><i data-lucide="plane" style="width:28px;height:28px;color:#2980b9"></i></div><h3>ფრენები</h3><p>500+ ავიაკომპანია</p></div>
+      <div class="trvl-cat"><div class="t-ico"><i data-lucide="building" style="width:28px;height:28px;color:#8e44ad"></i></div><h3>სასტუმრო</h3><p>1M+ სასტუმრო</p></div>
+      <div class="trvl-cat"><div class="t-ico"><i data-lucide="car" style="width:28px;height:28px;color:#e67e22"></i></div><h3>მანქანა</h3><p>ქირაობა ყველგან</p></div>
+      <div class="trvl-cat"><div class="t-ico"><i data-lucide="map" style="width:28px;height:28px;color:#27ae60"></i></div><h3>ტურ-პაკეტი</h3><p>მზა მარშრუტები</p></div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-form">
+      <div style="display:flex;border-bottom:1px solid #f0f0f0;align-items:center">
+        <div style="flex:1;padding:16px 20px;border-right:1px solid #f0f0f0">
+          <div class="booking-label">საიდან</div>
+          <div class="booking-value">თბილისი (TBS)</div>
+        </div>
+        <div style="width:44px;height:44px;border-radius:50%;background:#f8f8f8;display:flex;align-items:center;justify-content:center;margin:0 -22px;z-index:2;cursor:pointer;border:1px solid #eee">
+          <i data-lucide="arrow-left-right" style="width:16px;height:16px;color:#999"></i>
+        </div>
+        <div style="flex:1;padding:16px 20px">
+          <div class="booking-label">საით</div>
+          <div class="booking-value">სტამბოლი (IST)</div>
+        </div>
+      </div>
+      <div class="booking-row">
+        <div class="booking-field"><div class="booking-label">გამგზავრება</div><div class="booking-value">24 მარ 2026</div></div>
+        <div class="booking-field"><div class="booking-label">დაბრუნება</div><div class="booking-value">31 მარ 2026</div></div>
+      </div>
+      <div style="padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:12px;background:rgba(52,152,219,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="users" style="width:16px;height:16px;color:#2980b9"></i></div>
+        <div><div class="booking-label">მგზავრები</div><div class="booking-value">1 მოზრდილი</div></div>
+      </div>
+      <div class="booking-search"><button onclick="alert('ფრენის ძიება...')"><i data-lucide="search" style="width:18px;height:18px"></i> ფრენის ძიება</button></div>
+    </div>
+
+    <!-- Flight Results -->
+    <div class="sec-head" style="margin-top:10px"><h2 class="sec-title">TBS → IST ფრენები</h2></div>
+    <div class="flight-card">
+      <div class="flight-top"><span class="flight-airline">Georgian Airways</span><span class="flight-badge" style="background:rgba(184,212,79,.15);color:#6b8a1f">პირდაპირი</span></div>
+      <div class="flight-route">
+        <div class="flight-city"><div class="flight-code">TBS</div><div class="flight-time">08:30</div></div>
+        <div class="flight-line"><i data-lucide="plane" style="width:16px;height:16px;color:#B4D984;position:relative;z-index:1;background:#fff;padding:0 4px"></i></div>
+        <div class="flight-city"><div class="flight-code">IST</div><div class="flight-time">10:05</div></div>
+      </div>
+      <div class="flight-bottom"><span class="flight-info">2სთ 35წთ</span><span class="flight-price">189₾</span></div>
+    </div>
+    <div class="flight-card">
+      <div class="flight-top"><span class="flight-airline">Turkish Airlines</span><span class="flight-badge" style="background:rgba(184,212,79,.15);color:#6b8a1f">პირდაპირი</span></div>
+      <div class="flight-route">
+        <div class="flight-city"><div class="flight-code">TBS</div><div class="flight-time">14:20</div></div>
+        <div class="flight-line"><i data-lucide="plane" style="width:16px;height:16px;color:#B4D984;position:relative;z-index:1;background:#fff;padding:0 4px"></i></div>
+        <div class="flight-city"><div class="flight-code">IST</div><div class="flight-time">16:00</div></div>
+      </div>
+      <div class="flight-bottom"><span class="flight-info">2სთ 40წთ</span><span class="flight-price">245₾</span></div>
+    </div>
+    <div class="flight-card">
+      <div class="flight-top"><span class="flight-airline">Pegasus</span><span class="flight-badge" style="background:rgba(243,156,18,.12);color:#e67e22">1 გადაჯდ.</span></div>
+      <div class="flight-route">
+        <div class="flight-city"><div class="flight-code">TBS</div><div class="flight-time">06:15</div></div>
+        <div class="flight-line"><i data-lucide="plane" style="width:16px;height:16px;color:#B4D984;position:relative;z-index:1;background:#fff;padding:0 4px"></i></div>
+        <div class="flight-city"><div class="flight-code">IST</div><div class="flight-time">11:30</div></div>
+      </div>
+      <div class="flight-bottom"><span class="flight-info">5სთ 15წთ · ანკარა</span><span class="flight-price">139₾</span></div>
+    </div>
+    <div class="flight-card">
+      <div class="flight-top"><span class="flight-airline">Wizz Air</span><span class="flight-badge" style="background:rgba(184,212,79,.15);color:#6b8a1f">პირდაპირი</span></div>
+      <div class="flight-route">
+        <div class="flight-city"><div class="flight-code">TBS</div><div class="flight-time">22:10</div></div>
+        <div class="flight-line"><i data-lucide="plane" style="width:16px;height:16px;color:#B4D984;position:relative;z-index:1;background:#fff;padding:0 4px"></i></div>
+        <div class="flight-city"><div class="flight-code">IST</div><div class="flight-time">00:45</div></div>
+      </div>
+      <div class="flight-bottom"><span class="flight-info">2სთ 35წთ</span><span class="flight-price">165₾</span></div>
+    </div>
+
+    <!-- Promo -->
+    <div style="margin:20px 0;background:linear-gradient(135deg,#0a2a5c,#143d7a);border-radius:16px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+      <div><div style="font-size:15px;font-weight:700;color:#fff">VELI Prime-ით ფრენები -15%</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:3px">ექსკლუზიური ფასები Prime მომხმარებლებისთვის</div></div>
+      <button class="prime-bar-btn" onclick="openPrime()">Subscribe →</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- TRANSPORT PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-transport" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="sec-head"><h2 class="sec-title"><i data-lucide="zap" style="width:22px;height:22px;color:#6D942E;margin-right:6px"></i> Scroll Sharing</h2></div>
+
+    <!-- Map -->
+    <div class="map-section" style="min-height:420px">
+      <svg viewBox="0 0 800 420" style="width:100%;height:100%;position:absolute;top:0;left:0" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="420" fill="#e8eed8"/>
+        <!-- River Mtkvari -->
+        <path d="M-20 280 Q100 250 220 275 Q350 310 480 260 Q600 220 720 245 Q780 260 820 250" fill="none" stroke="#b8d4e8" stroke-width="28" opacity=".5"/>
+        <path d="M-20 280 Q100 250 220 275 Q350 310 480 260 Q600 220 720 245 Q780 260 820 250" fill="none" stroke="#c8ddf0" stroke-width="18" opacity=".4"/>
+        <!-- Major roads -->
+        <line x1="0" y1="100" x2="800" y2="95" stroke="#fff" stroke-width="7" opacity=".9"/>
+        <line x1="0" y1="190" x2="800" y2="185" stroke="#fff" stroke-width="6" opacity=".85"/>
+        <line x1="0" y1="340" x2="800" y2="335" stroke="#fff" stroke-width="6" opacity=".8"/>
+        <line x1="160" y1="0" x2="165" y2="420" stroke="#fff" stroke-width="7" opacity=".9"/>
+        <line x1="380" y1="0" x2="375" y2="420" stroke="#fff" stroke-width="6" opacity=".85"/>
+        <line x1="560" y1="0" x2="555" y2="420" stroke="#fff" stroke-width="6" opacity=".8"/>
+        <!-- Secondary roads -->
+        <line x1="70" y1="0" x2="75" y2="420" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="270" y1="0" x2="275" y2="420" stroke="#fff" stroke-width="3.5" opacity=".55"/>
+        <line x1="470" y1="0" x2="465" y2="420" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="660" y1="0" x2="655" y2="420" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="0" y1="150" x2="800" y2="145" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="0" y1="240" x2="800" y2="237" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <line x1="0" y1="380" x2="800" y2="377" stroke="#fff" stroke-width="2.5" opacity=".4"/>
+        <!-- Diagonal roads -->
+        <line x1="0" y1="200" x2="250" y2="0" stroke="#fff" stroke-width="3.5" opacity=".5"/>
+        <line x1="400" y1="420" x2="800" y2="100" stroke="#fff" stroke-width="3" opacity=".45"/>
+        <!-- Parks -->
+        <ellipse cx="300" cy="100" rx="40" ry="28" fill="#c5d9a8" opacity=".7"/>
+        <ellipse cx="130" cy="350" rx="32" ry="22" fill="#c5d9a8" opacity=".65"/>
+        <ellipse cx="620" cy="170" rx="28" ry="20" fill="#c5d9a8" opacity=".6"/>
+        <ellipse cx="700" cy="380" rx="35" ry="24" fill="#c5d9a8" opacity=".55"/>
+        <!-- Building blocks -->
+        <rect x="190" y="110" width="35" height="28" rx="4" fill="#d6deca" opacity=".6"/>
+        <rect x="400" y="95" width="45" height="32" rx="4" fill="#d6deca" opacity=".55"/>
+        <rect x="50" y="200" width="40" height="25" rx="4" fill="#d6deca" opacity=".5"/>
+        <rect x="240" y="220" width="32" height="22" rx="3" fill="#d6deca" opacity=".5"/>
+        <rect x="530" y="300" width="35" height="28" rx="4" fill="#d6deca" opacity=".45"/>
+        <rect x="100" y="260" width="28" height="20" rx="3" fill="#d6deca" opacity=".5"/>
+        <rect x="440" y="350" width="40" height="30" rx="4" fill="#d6deca" opacity=".5"/>
+        <rect x="680" y="120" width="30" height="24" rx="3" fill="#d6deca" opacity=".45"/>
+        <!-- Labels -->
+        <text x="290" y="90" font-size="9" fill="#8a9a70" opacity=".7" font-family="sans-serif">ვაკე პარკი</text>
+        <text x="600" y="165" font-size="9" fill="#8a9a70" opacity=".7" font-family="sans-serif">მზიური</text>
+        <text x="350" y="200" font-size="10" fill="#7a8a60" opacity=".5" font-family="sans-serif" font-weight="600">რუსთაველი</text>
+      </svg>
+
+      <!-- Scooter pins (interactive) -->
+      <div class="map-pin scooter" style="left:80px;top:60px" onclick="selectPin(this,'Scroll E-Scooter','SC-4821','87%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:250px;top:90px" onclick="selectPin(this,'Scroll E-Scooter','SC-3392','64%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:520px;top:70px" onclick="selectPin(this,'Scroll E-Scooter','SC-7718','92%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:180px;top:200px" onclick="selectPin(this,'Scroll E-Scooter','SC-1156','45%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:600px;top:240px" onclick="selectPin(this,'Scroll E-Scooter','SC-9043','78%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:400px;top:300px" onclick="selectPin(this,'Scroll E-Scooter','SC-5567','55%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:700px;top:130px;width:30px;height:30px" onclick="selectPin(this,'Scroll E-Scooter','SC-2281','33%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:13px;height:13px;color:#1c1c1c"></i></div>
+      <div class="map-pin scooter" style="left:320px;top:160px" onclick="selectPin(this,'Scroll E-Scooter','SC-6690','71%','0.35₾/წთ')" data-type="scooter"><i data-lucide="zap" style="width:16px;height:16px;color:#1c1c1c"></i></div>
+      <!-- Moped pins -->
+      <div class="map-pin moped" style="left:430px;top:130px" onclick="selectPin(this,'Scroll Moped','MP-102','81%','0.65₾/წთ')" data-type="moped"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17V5l4 0"/><path d="M16 5l2 6h-6"/><path d="M5 17h6l2-6"/></svg></div>
+      <div class="map-pin moped" style="left:680px;top:200px" onclick="selectPin(this,'Scroll Moped','MP-207','68%','0.65₾/წთ')" data-type="moped"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17V5l4 0"/><path d="M16 5l2 6h-6"/><path d="M5 17h6l2-6"/></svg></div>
+      <div class="map-pin moped" style="left:140px;top:280px" onclick="selectPin(this,'Scroll Moped','MP-315','94%','0.65₾/წთ')" data-type="moped"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17V5l4 0"/><path d="M16 5l2 6h-6"/><path d="M5 17h6l2-6"/></svg></div>
+      <div class="map-pin moped" style="left:500px;top:350px" onclick="selectPin(this,'Scroll Moped','MP-448','57%','0.65₾/წთ')" data-type="moped"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17V5l4 0"/><path d="M16 5l2 6h-6"/><path d="M5 17h6l2-6"/></svg></div>
+
+      <!-- User location (pulsing) -->
+      <div style="position:absolute;left:360px;top:210px">
+        <div style="width:18px;height:18px;background:#1c1c1c;border-radius:50%;border:3.5px solid #fff;box-shadow:0 0 0 6px rgba(28,28,28,.12);position:relative;z-index:3"></div>
+        <div style="position:absolute;top:-8px;left:-8px;width:34px;height:34px;border-radius:50%;background:rgba(28,28,28,.08);animation:pulse 2s infinite"></div>
+      </div>
+
+      <!-- Filter chips on map -->
+      <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:5">
+        <div class="scroll-filter active" onclick="filterScroll('all',this)" style="background:#1c1c1c;color:#fff;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;cursor:pointer;border:none;font-family:inherit"><i data-lucide="zap" style="width:12px;height:12px"></i> სკუტერი</div>
+        <div class="scroll-filter" onclick="filterScroll('moped',this)" style="background:rgba(255,255,255,.92);color:#1c1c1c;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;align-items:center;gap:5px;cursor:pointer;border:none;font-family:inherit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17V5l4 0"/><path d="M16 5l2 6h-6"/><path d="M5 17h6l2-6"/></svg> მოპედი</div>
+        <div class="scroll-filter" onclick="filterScroll('parking',this)" style="background:rgba(255,255,255,.92);color:#1c1c1c;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;border:none;font-family:inherit"><i data-lucide="square-parking" style="width:12px;height:12px;display:inline"></i> პარკინგი</div>
+      </div>
+
+      <!-- Stats overlay -->
+      <div style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);border-radius:14px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:5">
+        <div style="font-size:10px;color:#999;font-weight:600;margin-bottom:4px">შენთან ახლოს</div>
+        <div style="font-size:18px;font-weight:800;color:#1c1c1c">8 <span style="font-size:11px;color:#B4D984;font-weight:600">სკუტერი</span></div>
+        <div style="font-size:11px;color:#666;margin-top:2px">4 მოპედი · 120მ</div>
+      </div>
+
+      <!-- Vehicle info popup (hidden by default) -->
+      <div id="pinInfo" style="display:none;position:absolute;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 8px 32px rgba(0,0,0,.15);z-index:10;min-width:300px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div id="pinIcon" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center"></div>
+            <div><div id="pinName" style="font-size:14px;font-weight:700"></div><div id="pinId" style="font-size:11px;color:#999;font-family:monospace"></div></div>
+          </div>
+          <button onclick="closePinInfo()" style="background:#f5f5f5;border:none;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:14px;color:#999">✕</button>
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:12px">
+          <div style="flex:1;background:#f8faf5;border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:#999;margin-bottom:2px">ბატარეა</div><div id="pinBattery" style="font-size:16px;font-weight:800;color:#6D942E"></div></div>
+          <div style="flex:1;background:#f8faf5;border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:#999;margin-bottom:2px">ფასი</div><div id="pinPrice" style="font-size:16px;font-weight:800;color:#1c1c1c"></div></div>
+          <div style="flex:1;background:#f8faf5;border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:#999;margin-bottom:2px">მანძილი</div><div style="font-size:16px;font-weight:800;color:#1c1c1c">120მ</div></div>
+        </div>
+        <button style="width:100%;background:#B4D984;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px" onclick="alert('QR სკანერი იხსნება...')"><i data-lucide="scan-line" style="width:18px;height:18px"></i> განბლოკვა</button>
+      </div>
+
+      <!-- Scan button -->
+      <button class="map-scan-btn" onclick="alert('QR სკანერი იხსნება...')"><i data-lucide="scan-line" style="width:20px;height:20px;color:#B4D984"></i> Scan & Ride</button>
+    </div>
+
+    <div class="tr-grid">
+      <div class="tr-card" style="background:linear-gradient(135deg,#fafdf5,#e8f5d0)"><div class="tr-ico" style="background:#B4D984"><i data-lucide="zap" style="width:28px;height:28px;color:#1c1c1c"></i></div><div><h3>Scroll — E-Scooter</h3><p>გახსენი აპში, დაასკანერე QR და წადი! 2000+ სკუტერი თბილისში, ბათუმში, ქუთაისში.</p><div class="tr-price">დაწყება: 1₾ · 0.35₾/წთ</div></div></div>
+      <div class="tr-card" style="background:linear-gradient(135deg,#f5f8fe,#dde8f8)"><div class="tr-ico" style="background:#4facfe;color:#fff"><i data-lucide="bike" style="width:28px;height:28px;color:#fff"></i></div><div><h3>Scroll — E-Bike</h3><p>ელექტრო ველოსიპედები ქალაქის მასშტაბით. ჯანსაღი და ეკო ტრანსპორტი.</p><div class="tr-price">დაწყება: 0.5₾ · 0.20₾/წთ</div></div></div>
+      <div class="tr-card" style="background:linear-gradient(135deg,#fef8f5,#fde8d0)"><div class="tr-ico" style="background:#FF8469;color:#fff"><i data-lucide="car" style="width:28px;height:28px;color:#fff"></i></div><div><h3>Qari — Ridesharing</h3><p>მანქანის გაზიარება თბილისში. ეკონომი, კომფორტი და პრემიუმ კლასები.</p><div class="tr-price">დაწყება: 3₾ · 0.80₾/კმ</div></div></div>
+      <div class="tr-card" style="background:linear-gradient(135deg,#f5fef8,#d0f5e0)"><div class="tr-ico" style="background:#38ef7d"><i data-lucide="bus" style="width:28px;height:28px;color:#1c1c1c"></i></div><div><h3>Qari — ინტერსითი</h3><p>თბილისი ↔ ბათუმი, ქუთაისი, გორი. კომფორტული მიკროავტობუსები.</p><div class="tr-price">თბილისი → ბათუმი: 35₾-დან</div></div></div>
+    </div>
+    <div class="prime-bar" style="margin-top:24px">
+      <div class="prime-bar-left"><div class="prime-logo">VELI PRIME</div><div><h3>ტრანსპორტის ბონუსი</h3><p>3 უფასო Scroll მგზავრობა/თვეში + 15% ფასდაკლება Qari</p></div></div>
+      <button class="prime-bar-btn" onclick="openPrime()">გამოწერა →</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- ALCOHOL & BAR (UNICORN) PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-alcohol" class="panel">
+<div class="wrap">
+  <div class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title" style="display:flex;align-items:center;gap:8px"><i data-lucide="wine" style="width:22px;height:22px;color:#6b21a8"></i> Alcohol & Bar</h2>
+      <div style="background:rgba(231,76,60,.12);color:#e74c3c;font-size:12px;font-weight:700;padding:4px 14px;border-radius:100px">18+</div>
+    </div>
+
+    <!-- Unicorn Banner -->
+    <div style="border-radius:18px;overflow:hidden;margin-bottom:24px;background:linear-gradient(135deg,#6b21a8,#7c3aed);padding:32px 36px;display:flex;align-items:center;justify-content:space-between;color:#fff;cursor:pointer">
+      <div>
+        <div style="font-size:28px;font-weight:800;margin-bottom:6px">Unicorn Bar</div>
+        <div style="font-size:14px;opacity:.8;max-width:400px;line-height:1.6">პრემიუმ ალკოჰოლი, ექსკლუზიური კოქტეილის ნაკრებები და ბარის აქსესუარები — ყველაფერი ერთ ადგილას.</div>
+        <button style="background:#fff;color:#6b21a8;border:none;border-radius:10px;padding:12px 24px;font-size:14px;font-weight:700;margin-top:14px;cursor:pointer;font-family:inherit">შეუკვეთე →</button>
+      </div>
+      <div style="font-size:64px;opacity:.3"><i data-lucide="wine" style="width:80px;height:80px;color:#fff"></i></div>
+    </div>
+
+    <div class="filter-chips">
+      <button class="filter-chip active">ყველა</button>
+      <button class="filter-chip">ღვინო</button>
+      <button class="filter-chip">ბირა</button>
+      <button class="filter-chip">ვისკი</button>
+      <button class="filter-chip">ვოდკა</button>
+      <button class="filter-chip">კოქტეილი</button>
+    </div>
+
+    <div class="pgrid">
+      <div class="pcard" onclick="add('Ukiyo Japanese Vodka',130)"><div class="pcard-img" style="background:#fff"><img src="https://assets.delicando.com/imagecache/item-fullscreen/cc2e802b478938177cd1e5ae3a71791f2165fd050fcb7f176c38d55620c2f3e4.jpg" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Ukiyo</div><div class="pcard-name">Japanese Rice Vodka 0.7L 40%</div><div class="pcard-prices"><span class="pcard-price">130₾</span></div></div><button class="pcard-add">+</button></div>
+      <div class="pcard" onclick="add('Prosecco DOC',13)"><div class="pcard-img" style="background:#fff"><img src="https://terredimarcawine.com/wp-content/uploads/2019/08/proseccobiodoc.png" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Terre Di Marca</div><div class="pcard-name">Prosecco DOC 0.200L</div><div class="pcard-prices"><span class="pcard-price">13₾</span></div></div><button class="pcard-add">+</button></div>
+      <div class="pcard" onclick="add('Nucano Mezcal',134)"><div class="pcard-img" style="background:#fff"><img src="https://woodencork.com/cdn/shop/files/nucano-espadin-reposado-mezcal-liquor-geeks.png?v=1747249981" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">Nucano</div><div class="pcard-name">Mezcal Espadin Reposado 0.7L 40%</div><div class="pcard-prices"><span class="pcard-price">134₾</span></div></div><button class="pcard-add">+</button></div>
+      <div class="pcard" onclick="add('El Tequileno Reposado',101)"><div class="pcard-img" style="background:#fff"><img src="https://topshelfwineandspirits.com/cdn/shop/products/Untitled-1_7404f022-aeed-485e-8fbf-219d506c72b1.jpg?v=1753205623" style="width:100%;height:100%;object-fit:contain"><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">El Tequileno</div><div class="pcard-name">Reposado 1L 38%</div><div class="pcard-prices"><span class="pcard-price">101.50₾</span></div></div><button class="pcard-add">+</button></div>
+      <div class="pcard" onclick="add('El Tequileno Blanco',76)"><div class="pcard-img" style="background:#fff"><img src="https://caskcartel.com/cdn/shop/files/48_2acf9c9d-5c07-4b55-a88b-c8533e3ff61a.png?v=1715039977" style="width:100%;height:100%;object-fit:contain"><span class="pcard-sale">-17%</span><div class="pcard-actions"><button class="pcard-wish">♡</button></div></div><div class="pcard-body"><div class="pcard-brand">El Tequileno</div><div class="pcard-name">Blanco 1L 38%</div><div class="pcard-prices"><span class="pcard-price">76₾</span><span class="pcard-old">92₾</span></div></div><button class="pcard-add">+</button></div>
+    </div>
+
+    <!-- Cocktail Kits -->
+    <div class="sec-head" style="margin-top:28px"><h2 class="sec-title"><i data-lucide="glass-water" style="width:20px;height:20px;color:#6D942E;margin-right:6px"></i> კოქტეილის ნაკრებები</h2></div>
+    <div class="tr-grid">
+      <div class="tr-card" style="background:linear-gradient(135deg,#fdf5ff,#f0d0f8)"><div class="tr-ico" style="background:linear-gradient(135deg,#6b21a8,#7c3aed);color:#fff"><i data-lucide="glass-water" style="width:28px;height:28px;color:#fff"></i></div><div><h3>Mojito Kit</h3><p>Rum, lime, mint, sugar, soda — ყველაფერი რაც მოხიტოსთვის გჭირდება</p><div class="tr-price">35₾</div></div></div>
+      <div class="tr-card" style="background:linear-gradient(135deg,#fef8f0,#fdeac0)"><div class="tr-ico" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff"><i data-lucide="glass-water" style="width:28px;height:28px;color:#fff"></i></div><div><h3>Margarita Kit</h3><p>Tequila, triple sec, lime juice — მარგარიტა სახლში</p><div class="tr-price">42₾</div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- MY SILKNET PANEL -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="p-silknet" class="panel">
+<div class="silk-panel">
+<div class="wrap">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+    <img src="https://my.silknet.com/images/silk-logo.png" alt="Silknet" style="height:32px;filter:brightness(10)">
+  </div>
+
+  <div class="silk-nav">
+    <div class="silk-nav-item"><i data-lucide="menu" style="width:20px;height:20px;color:#fff"></i><div class="silk-nav-label">Menu</div></div>
+    <div class="silk-nav-item"><i data-lucide="sparkles" style="width:20px;height:20px;color:#fff"></i><div class="silk-nav-label">Cosmo</div></div>
+    <div class="silk-nav-item sn-active"><i data-lucide="refresh-cw" style="width:20px;height:20px;color:#fff"></i><div class="silk-nav-label">Updates</div></div>
+    <div class="silk-nav-item"><i data-lucide="globe" style="width:20px;height:20px;color:#fff"></i><div class="silk-nav-label">Silknet</div></div>
+  </div>
+
+  <div style="background:rgba(255,255,255,.06);border-radius:16px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between">
+    <div><span style="font-size:11px;color:rgba(255,255,255,.4);font-weight:600;letter-spacing:.5px">OVERVIEW</span><br><span style="font-size:12px;color:rgba(255,255,255,.6)">3 linked accounts</span></div>
+    <button style="background:rgba(0,135,205,.3);color:#fff;border:1px solid rgba(0,135,205,.4);border-radius:10px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Link Account</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+    <div class="sn-account">
+      <div class="sn-account-top"><span class="sn-account-label">MY MOBILE · 597 123 456</span><span class="sn-account-status">Active</span></div>
+      <div class="sn-account-balance">20 <span>₾</span></div>
+    </div>
+    <div class="sn-account">
+      <div class="sn-account-top"><span class="sn-account-label">KETI · 123 456 789</span><span class="sn-account-status">Active</span></div>
+      <div class="sn-account-balance">15 <span>₾</span></div>
+    </div>
+  </div>
+
+  <div class="sn-package">
+    <div class="sn-package-top">
+      <div class="sn-package-icon"><i data-lucide="wifi" style="width:18px;height:18px;color:#fff"></i></div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700;color:#fff">ულიმიტო ინტერნეტი</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4)">7 დღიანი პაკეტი</div>
+      </div>
+      <span style="font-size:11px;font-weight:700;color:#4ade80">აქტიური</span>
+    </div>
+    <div class="sn-progress"><div class="sn-progress-fill" style="width:65%"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px">
+      <span style="font-size:10px;color:rgba(255,255,255,.4)">5 დღე დარჩა</span>
+      <span style="font-size:10px;color:rgba(255,255,255,.4)">9.2 GB გამოყენებული</span>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:18px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.06);transition:.15s">
+      <i data-lucide="tv" style="width:24px;height:24px;color:#0087cd;margin-bottom:6px"></i>
+      <div style="font-size:12px;font-weight:600;color:#fff">TV</div>
+    </div>
+    <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:18px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.06);transition:.15s">
+      <i data-lucide="wifi" style="width:24px;height:24px;color:#0087cd;margin-bottom:6px"></i>
+      <div style="font-size:12px;font-weight:600;color:#fff">Internet</div>
+    </div>
+    <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:18px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.06);transition:.15s">
+      <i data-lucide="smartphone" style="width:24px;height:24px;color:#0087cd;margin-bottom:6px"></i>
+      <div style="font-size:12px;font-weight:600;color:#fff">Mobile</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;background:linear-gradient(135deg,#0087cd,#00a5f0);border-radius:16px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+    <div>
+      <div style="font-size:15px;font-weight:700;color:#fff">Silk Pay</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.7)">გადაიხადე Silk Pay-ით და მიიღე −20% ფასდაკლება VELI Store-ში</div>
+    </div>
+    <div style="background:rgba(255,255,255,.2);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:700;color:#fff">გააქტიურე</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ════════ FOOTER ════════ -->
+<footer class="footer">
+  <div style="max-width:1320px;margin:0 auto;padding:0 20px">
+    <div class="footer-main">
+      <div class="footer-col">
+        <div class="heading">About Us</div>
+        <a href="#">Manifesto</a>
+        <a href="#">Delivery</a>
+        <a href="#">Blog</a>
+        <a href="#">Download the APP</a>
+        <a href="#">Ongoing Offers</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <div class="heading">Terms & Conditions</div>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy</a>
+        <a href="#">Return</a>
+        <a href="#">Instalment</a>
+        <a href="#">Guarantee</a>
+      </div>
+      <div class="footer-col">
+        <div class="heading">Why VELI?</div>
+        <div class="text-row"><svg width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M15.5 9.2a.7.7 0 0 0-.4-.4l-1-.6V4L7.1.1a.7.7 0 0 0-.4 0h-.2L.5 3.4a.7.7 0 0 0-.4.6v5.8c0 .2.1.5.3.6l6.5 3.7c.2.1.5.1.7 0l6.5-3.7c.2-.1.4-.4.4-.6V9.2Z" fill="#B4D984"/></svg><p>Free shipping on orders over 100₾</p></div>
+        <div class="text-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.5 8.7H8a.7.7 0 0 1-.7-.7V3.5a.7.7 0 0 1 1.4 0V7.3h2.8a.7.7 0 0 1 0 1.4Z" fill="#B4D984"/></svg><p>3 hour delivery in Tbilisi</p></div>
+        <div class="text-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#B4D984"/><path d="M8 4v4l3 1.5" stroke="#000" stroke-width="1.2" stroke-linecap="round"/></svg><p>Freedom of choosing delivery time</p></div>
+        <div class="text-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="4" fill="#B4D984"/><path d="M4 8h8M8 4v8" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg><p>0% interest installment options</p></div>
+      </div>
+      <div class="footer-col">
+        <div class="heading">Contact</div>
+        <div class="text-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14.6 11.3v1.8a1.2 1.2 0 0 1-1.3 1.2 12 12 0 0 1-5.2-1.9 11.7 11.7 0 0 1-3.6-3.6A12 12 0 0 1 2.6 3.5 1.2 1.2 0 0 1 3.8 2.3h1.8A1.2 1.2 0 0 1 6.8 3.3a7.7 7.7 0 0 0 .4 1.7 1.2 1.2 0 0 1-.3 1.3l-.8.8a9.6 9.6 0 0 0 3.6 3.6l.8-.8a1.2 1.2 0 0 1 1.3-.3 7.7 7.7 0 0 0 1.7.4 1.2 1.2 0 0 1 1.1 1.3Z" stroke="#000" stroke-width="1.2"/></svg><p>032 2 56 05 05</p></div>
+        <div class="text-row"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="#000" stroke-width="1.2"/><path d="M1 5l7 4 7-4" stroke="#000" stroke-width="1.2"/></svg><p>info@veli.store</p></div>
+        <div style="margin-top:16px">
+          <p style="font-size:13px;font-weight:500;margin-bottom:12px">Be the first to know - subscribe now</p>
+          <div style="position:relative;width:276px"><input type="email" placeholder="Enter email" style="width:100%;height:48px;background:#fff;border-radius:8px;border:1px solid #fff;padding:0 16px;font-size:13px;font-family:inherit"><button style="position:absolute;top:54%;right:8px;transform:translateY(-50%);background:transparent;border:none;font-size:16px;cursor:pointer">→</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="store-row">
+        <a href="#"><img src="https://veli.store/icons/app-store.png" alt="App Store"></a>
+        <a href="#"><img src="https://veli.store/icons/play-store.png" alt="Google Play"></a>
+      </div>
+      <p>Copyright © 2026 <a href="#">Veli.store</a>, all rights reserved.</p>
+    </div>
+  </div>
+  <!-- Black category section -->
+  <div class="footer-cats">
+    <div class="footer-cats-inner">
+      <div class="grid">
+        <div>
+          <div class="heading-2">Kitchen appliance</div>
+          <a href="#">Juicer</a><a href="#">Blender</a><a href="#">Mixer</a><a href="#">Air Fryer</a>
+        </div>
+        <div>
+          <div class="heading-2">Popular Brands</div>
+          <a href="#">Dyson</a><a href="#">Apple</a><a href="#">Ninja</a><a href="#">Pylones</a><a href="#">Kärcher</a>
+        </div>
+        <div>
+          <div class="heading-2">Audio equipment</div>
+          <a href="#">Earphones</a><a href="#">Wireless earphones</a><a href="#">Speaker</a><a href="#">Turntable</a>
+        </div>
+        <div>
+          <div class="heading-2">Appliance</div>
+          <a href="#">TV</a><a href="#">Vacuum cleaner</a><a href="#">Notebook</a><a href="#">Smartphone</a>
+        </div>
+        <div>
+          <div class="heading-2">Beauty & Care</div>
+          <a href="#">Korean cosmetic</a><a href="#">Perfume</a><a href="#">Gift kits</a><a href="#">Hair care</a><a href="#">Beard care</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Copyright bar -->
+  <div class="footer-copyright">
+    <div class="footer-copyright-inner">
+      <p style="color:#c7c7c7;font-size:12px"><a href="#" style="color:#3498db">Corporate Services</a></p>
+      <p style="color:#c7c7c7;font-size:12px"><a href="#" style="color:#3498db">Veli Business</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ FLOATING CHAT BUTTON ════════ -->
+<div onclick="alert('ჩატი იხსნება...')" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#B4D984;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:150;transition:.2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" fill="#fff"/></svg>
+</div>
+
+<!-- ════════ CART MODAL ════════ -->
+<div class="mo" id="mCart" onclick="if(event.target===this)closeCart()">
+  <div class="mo-box" style="max-width:500px;text-align:left">
+    <span class="mo-close" onclick="closeCart()">✕</span>
+    <h2>🛒 My Cart</h2>
+    <div id="cList" style="max-height:280px;overflow-y:auto;margin:14px 0"></div>
+    <div style="border-top:1px solid #eee;padding-top:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <span style="font-size:15px;font-weight:600">Total:</span>
+      <span id="cTotal" style="font-size:22px;font-weight:800">0₾</span>
+    </div>
+    <!-- Silk Pay option -->
+    <div id="silkPayOption" style="background:linear-gradient(135deg,#0087cd,#006baa);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="toggleSilkPay()">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+        <div><div style="font-size:13px;font-weight:700;color:#fff">Silk Pay <span style="background:rgba(255,255,255,.2);padding:2px 8px;border-radius:4px;font-size:10px;margin-left:4px">−20%</span></div><div style="font-size:10px;color:rgba(255,255,255,.6)">ფასდაკლება მთელ ასორტიმენტზე</div></div>
+      </div>
+      <div id="silkPayCheck" style="width:22px;height:22px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0087cd">✓</div>
+    </div>
+    <button class="mo-btn" onclick="checkout()">Checkout →</button>
+    <p style="text-align:center;font-size:11px;color:#888;margin-top:8px">განვადება 4 ნაწილად · 5% cashback VELI coins-ში</p>
+  </div>
+</div>
+
+<!-- ════════ PRIME MODAL ════════ -->
+<div class="mo" id="mPrime" onclick="if(event.target===this)closePrime()">
+  <div class="mo-box" style="max-width:600px;text-align:left">
+    <span class="mo-close" onclick="closePrime()">✕</span>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div class="prime-logo">VELI PRIME</div><span style="font-size:13px;color:#888">Choose your plan</span></div>
+    <div class="pp-grid">
+      <div class="pp" onclick="selPlan(this)"><h4>Basic</h4><div class="pp-pr">14.99₾ <small>/mo</small></div><ul><li>Free delivery</li><li>5% cashback</li><li>Exclusive prices</li><li>Priority support</li></ul></div>
+      <div class="pp pop sel" onclick="selPlan(this)"><h4>Standard</h4><div class="pp-pr">24.99₾ <small>/mo</small></div><ul><li>Free delivery</li><li>10% cashback</li><li>Grocery Express free</li><li>3 free Scroll rides</li><li>-20% on cinema tickets</li></ul></div>
+      <div class="pp" onclick="selPlan(this)"><h4>Premium</h4><div class="pp-pr">39.99₾ <small>/mo</small></div><ul><li>Free delivery (incl. parcels)</li><li>15% cashback</li><li>All services free</li><li>VIP 24/7 support</li><li>Exclusive Early Access</li><li>Free Qari Premium</li></ul></div>
+    </div>
+    <button class="mo-btn" onclick="closePrime()">Subscribe — 24.99₾/mo</button>
+  </div>
+</div>
+
+<!-- ════════ SUCCESS MODAL ════════ -->
+<div class="mo" id="mOk" onclick="closeOk()">
+  <div class="mo-box" style="text-align:center">
+    <div style="width:64px;height:64px;background:#B4D984;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;color:#1a3a00;font-weight:700">✓</div>
+    <h2>Order placed!</h2>
+    <p id="okTxt">Your order has been received</p>
+    <div style="background:#fafdf5;border-radius:10px;padding:12px;margin:14px 0;display:flex;justify-content:space-between"><span style="font-size:12px;color:#666">VELI coins earned</span><span id="okCoins" style="font-size:15px;font-weight:700;color:#6D942E"></span></div>
+    <button class="mo-btn" onclick="closeOk()">Got it</button>
+  </div>
+</div>
+
+<script>
+var cart={items:[],total:0};
+
+function add(n,p){
+  var e=cart.items.find(function(i){return i.name===n});
+  if(e)e.qty++;else cart.items.push({name:n,price:p,qty:1});
+  cart.total+=p;badge();openCart();
+}
+function rm(n){
+  var i=cart.items.findIndex(function(x){return x.name===n});
+  if(i<0)return;
+  cart.total-=cart.items[i].price*cart.items[i].qty;
+  cart.items.splice(i,1);badge();render();
+  if(!cart.items.length)closeCart();
+}
+function badge(){
+  var c=cart.items.reduce(function(a,i){return a+i.qty},0),b=document.getElementById('cBadge');
+  b.style.display=c?'flex':'none';b.textContent=c;
+}
+function openCart(){render();document.getElementById('mCart').classList.add('on')}
+function closeCart(){document.getElementById('mCart').classList.remove('on')}
+function render(){
+  var el=document.getElementById('cList');
+  if(!cart.items.length){el.innerHTML='<p style="text-align:center;color:#999;padding:20px">Your cart is empty</p>';document.getElementById('cTotal').textContent='0₾';return}
+  el.innerHTML=cart.items.map(function(i){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f5f5f5"><div><p style="font-size:13px;font-weight:600">'+i.name+'</p><p style="font-size:11px;color:#888">'+i.qty+' × '+i.price.toLocaleString()+'₾</p></div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;font-weight:700">'+(i.price*i.qty).toLocaleString()+'₾</span><button onclick="rm(\''+i.name.replace(/'/g,"\\'")+'\')" style="width:26px;height:26px;background:#f5f5f5;border:none;border-radius:7px;cursor:pointer;font-size:13px;color:#999">✕</button></div></div>';
+  }).join('');
+  document.getElementById('cTotal').textContent=cart.total.toLocaleString()+'₾';
+}
+function checkout(){
+  if(!cart.items.length)return;
+  var t=cart.total,c=Math.round(t*.05);
+  document.getElementById('okTxt').textContent='Total: '+t.toLocaleString()+'₾ — Delivery in 1-3h';
+  document.getElementById('okCoins').textContent='+'+c+' coins';
+  closeCart();document.getElementById('mOk').classList.add('on');
+  cart={items:[],total:0};badge();
+}
+function closeOk(){document.getElementById('mOk').classList.remove('on')}
+
+// Silk Pay toggle
+var silkPayOn=true;
+function toggleSilkPay(){
+  silkPayOn=!silkPayOn;
+  document.getElementById('silkPayCheck').textContent=silkPayOn?'✓':'';
+  document.getElementById('silkPayCheck').style.background=silkPayOn?'#fff':'rgba(255,255,255,.2)';
+}
+
+// Tabs
+function go(t){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.app-tab').forEach(function(a){a.classList.remove('on')});
+  var p=document.getElementById('p-'+t);if(p)p.classList.add('on');
+  var tabs=['shop','gzavnili','grocery','tickets','digital','tourism','transport','alcohol','silknet'];
+  var i=tabs.indexOf(t);
+  var all=document.querySelectorAll('.app-tab');
+  if(i>=0&&all[i])all[i].classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Re-init Lucide icons for new panel
+  if(typeof lucide!=='undefined')lucide.createIcons();
+}
+
+// Filter chip toggle
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('filter-chip')){
+    var parent=e.target.parentElement;
+    parent.querySelectorAll('.filter-chip').forEach(function(c){c.classList.remove('active')});
+    e.target.classList.add('active');
+  }
+});
+
+// Hero slider
+var curSlide=0;
+function goSlide(n){
+  var slides=document.querySelectorAll('.hero-slide-img');
+  var dots=document.querySelectorAll('.dot');
+  slides.forEach(function(s){s.style.display='none'});
+  dots.forEach(function(d){d.classList.remove('on')});
+  slides[n].style.display='block';
+  dots[n].classList.add('on');
+  curSlide=n;
+}
+setInterval(function(){goSlide((curSlide+1)%4)},4000);
+
+// Lang switcher
+document.querySelectorAll('.lang-sw button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.lang-sw button').forEach(function(x){x.classList.remove('active')});
+    this.classList.add('active');
+  });
+});
+
+// Prime modal
+function openPrime(){document.getElementById('mPrime').classList.add('on')}
+function closePrime(){document.getElementById('mPrime').classList.remove('on')}
+function selPlan(el){
+  document.querySelectorAll('.pp').forEach(function(p){p.classList.remove('sel')});
+  el.classList.add('sel');
+  var pr=el.querySelector('.pp-pr').textContent.trim().split('₾')[0];
+  el.closest('.mo-box').querySelector('.mo-btn').textContent='Subscribe — '+pr+'₾/mo';
+}
+
+// Language toggle
+var langGeo = true;
+function toggleLang() {
+  langGeo = !langGeo;
+  var dot = document.getElementById('langDot');
+  var toggle = dot.parentElement;
+  if(langGeo) {
+    dot.style.left = '20px';
+    toggle.style.background = '#B4D984';
+  } else {
+    dot.style.left = '2px';
+    toggle.style.background = '#666';
+  }
+}
+
+// ─── Scroll Sharing: Interactive Map ───
+function selectPin(el, name, id, battery, price) {
+  document.querySelectorAll('.map-pin').forEach(function(p){ p.classList.remove('selected') });
+  el.classList.add('selected');
+  var info = document.getElementById('pinInfo');
+  document.getElementById('pinName').textContent = name;
+  document.getElementById('pinId').textContent = id;
+  document.getElementById('pinBattery').textContent = battery;
+  document.getElementById('pinPrice').textContent = price;
+  var iconDiv = document.getElementById('pinIcon');
+  var type = el.getAttribute('data-type');
+  if(type === 'moped') {
+    iconDiv.style.background = '#3B6D11';
+    iconDiv.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M12 17V5l4 0"/><path d="M16 5l2 6h-6"/><path d="M5 17h6l2-6"/></svg>';
+  } else {
+    iconDiv.style.background = '#B4D984';
+    iconDiv.innerHTML = '<i data-lucide="zap" style="width:20px;height:20px;color:#1c1c1c"></i>';
+    if(typeof lucide!=='undefined') lucide.createIcons();
+  }
+  info.style.display = 'block';
+}
+function closePinInfo() {
+  document.getElementById('pinInfo').style.display = 'none';
+  document.querySelectorAll('.map-pin').forEach(function(p){ p.classList.remove('selected') });
+}
+function filterScroll(type, el) {
+  document.querySelectorAll('.scroll-filter').forEach(function(f){
+    f.style.background = 'rgba(255,255,255,.92)';
+    f.style.color = '#1c1c1c';
+  });
+  el.style.background = '#1c1c1c';
+  el.style.color = '#fff';
+  var pins = document.querySelectorAll('.map-pin');
+  pins.forEach(function(p) {
+    if(type === 'all') { p.style.display = 'flex'; }
+    else if(type === 'moped') { p.style.display = p.getAttribute('data-type') === 'moped' ? 'flex' : 'none'; }
+    else if(type === 'parking') { p.style.display = 'none'; }
+  });
+  closePinInfo();
+}
+
+// ─── Category Sidebar: Show 4 at a time with arrow ───
+var catPage = 0;
+var catsPerPage = 4;
+function updateCatSidebar() {
+  var cats = document.querySelectorAll('.cat-sidebar .cat-thumb');
+  var total = cats.length;
+  var maxPage = Math.ceil(total / catsPerPage) - 1;
+  if(catPage > maxPage) catPage = maxPage;
+  if(catPage < 0) catPage = 0;
+  cats.forEach(function(c, i) {
+    var start = catPage * catsPerPage;
+    var end = start + catsPerPage;
+    c.style.display = (i >= start && i < end) ? 'block' : 'none';
+  });
+  var upBtn = document.getElementById('catUp');
+  var downBtn = document.getElementById('catDown');
+  if(upBtn) upBtn.style.opacity = catPage === 0 ? '.3' : '1';
+  if(downBtn) downBtn.style.opacity = catPage >= maxPage ? '.3' : '1';
+}
+function catPrev() { if(catPage > 0) { catPage--; updateCatSidebar(); } }
+function catNext() {
+  var total = document.querySelectorAll('.cat-sidebar .cat-thumb').length;
+  var maxPage = Math.ceil(total / catsPerPage) - 1;
+  if(catPage < maxPage) { catPage++; updateCatSidebar(); }
+}
+// Init category sidebar
+document.addEventListener('DOMContentLoaded', function() { updateCatSidebar(); });
+
+// Initialize Lucide icons
+if(typeof lucide!=='undefined')lucide.createIcons();
+</script>
+</body>
+</html>
